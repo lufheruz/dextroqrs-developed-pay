@@ -469,7 +469,7 @@ footer b { color: var(--muted); }
 .schema .zn-ext-trama { fill: url(#trama-ext); }
 .schema .hex-ring { fill: none; stroke: var(--line2); stroke-width: 1.2; }
 .schema .hex-tick { stroke: var(--muted); stroke-width: .8; }
-.schema .hex-deg { font-size: 9px; fill: var(--dim); }
+.schema .hex-deg { font-size: 10px; fill: var(--muted); }
 .schema .hex-lead { stroke: var(--cyan); stroke-width: 1; }
 .schema .hex-lead-neg { stroke: var(--red); stroke-width: .9; stroke-dasharray: 2.5 2.5; }
 .schema .hex-lbl { font-family: var(--font-head); font-weight: 700; font-size: 12px; }
@@ -525,8 +525,8 @@ footer b { color: var(--muted); }
 .paper-wrap { overflow: auto; max-width: 100%; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
 .paper-wrap.is-small { cursor: crosshair; }
 .paper-wrap svg text { user-select: none; pointer-events: none; }
-.pt-txt { font-family: var(--font-mono); font-size: 2.3px; font-weight: 700; }
-.pt-lead { font-family: var(--font-head); font-weight: 700; font-size: 3.4px; fill: var(--text); }
+.pt-txt { font-family: var(--font-mono); font-size: 2.6px; font-weight: 700; }
+.pt-lead { font-family: var(--font-mono); font-weight: 700; font-size: 4.6px; fill: var(--text); paint-order: stroke; stroke: var(--paper); stroke-width: .6px; }
 .pt-tick { font-family: var(--font-mono); font-size: 2px; fill: var(--dim); }
 .paper-readout { margin-top: 8px; padding: 10px 14px; border: 1px solid var(--amber); border-radius: 12px; background: var(--card2); font-family: var(--font-mono); font-size: .86rem; line-height: 1.7; }
 .paper-readout .fig { display: block; margin-bottom: 2px; }
@@ -717,6 +717,53 @@ details.callout[open] summary::after { content: "−"; }
 #mt-bar { height: 8px; }
 #mt-bar i { background: var(--red); transition: width .1s linear; }
 #mm-leads button[aria-pressed="true"] { color: var(--red); border-color: var(--red); box-shadow: var(--glow-soft); }
+
+/* ---------- escritorio: el contenido vive en su propia columna, el menú no lo tapa ---------- */
+@media (min-width: 1081px) {
+  body { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); }
+  .sidebar { position: sticky; top: var(--top); height: calc(100vh - var(--top)); }
+  main.wrap { grid-column: 2; }
+  footer { grid-column: 2; }
+}
+/* ---------- cajón del menú en celular ---------- */
+.scrim { position: fixed; inset: 0; z-index: 43; background: rgba(0, 0, 0, .55); backdrop-filter: blur(2px); }
+.drawer { position: fixed; inset: var(--top) auto 0 0; width: min(92vw, 360px); border-right: 1px solid var(--line); box-shadow: var(--shadow); }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 6px 14px; }
+.drawer-head b { font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; }
+
+/* ---------- papel: constructor y galería ---------- */
+.pz-grid-controls { display: grid; gap: 10px 22px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.prange { display: grid; gap: 6px; }
+.prange input[type="range"] { width: 100%; accent-color: var(--red); }
+.callout.compact { padding: 8px 12px; margin: 8px 0; }
+.callout.compact p { margin: 0; font-size: .92rem; }
+.galeria { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.galcard { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); cursor: pointer; color: var(--text); text-align: left; }
+.galcard:hover { border-color: var(--red); }
+.galcard.on { border-color: var(--red); box-shadow: var(--glow-soft); }
+.galcard .mini { margin: 0; }
+.ekcard img { background: #fff; }
+
+/* ---------- eje hexaxial ---------- */
+.hex-flecha.ej-live { stroke: var(--red); stroke-width: 3.4; filter: drop-shadow(0 0 4px rgba(255, 45, 85, .7)); }
+.hex-flecha { stroke: var(--red); stroke-width: 2.6; }
+.hex-punta { fill: var(--red); stroke: #fff; stroke-width: .8; }
+.hexdrag { touch-action: none; }
+.ez-normal { color: var(--mint); } .ez-izquierda { color: var(--amber); } .ez-derecha { color: var(--red); } .ez-extrema { color: var(--red-deep); }
+.hex-vals { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 10px; }
+.hex-vals > div { display: grid; }
+#ej-minis, #ep-trazos { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+#ej-minis .mini-strip, #ep-trazos .mini-strip { background: var(--paper); border-radius: 8px; }
+
+/* la zona práctica en celular: el papel se desplaza dentro de su tarjeta, nunca desborda la página */
+.pz > .pz-trace, .pz > .pz-panel { min-width: 0; }
+.pz-trace .card { overflow: hidden; }
+.pz-trace .paper-wrap, .paper-mount .paper-wrap { max-width: 100%; }
+main.wrap { max-width: min(1120px, 100%); }
+
+/* ---------- ajustes de legibilidad ---------- */
+main.wrap { padding-top: calc(var(--top) + 14px); }
+@media (max-width: 1080px) { main.wrap { padding-bottom: calc(var(--bottom) + 34px); } }
 </style>
 </head>
 <body>
@@ -1025,9 +1072,23 @@ function solutionBox(steps, title = 'Solución paso a paso') {
   return d;
 }
 
-/* navegación móvil */
-function openDrawer() { closeDrawer(); const d = el('<div class="drawer" id="drawer"></div>'); d.innerHTML = $('#sidebar').innerHTML; d.querySelectorAll('.slink').forEach((a) => a.addEventListener('click', closeDrawer)); document.body.appendChild(d); }
-function closeDrawer() { const d = $('#drawer'); if (d) d.remove(); }
+/* navegación móvil: cajón con fondo oscuro, botón de cierre y tecla Escape */
+function openDrawer() {
+  closeDrawer();
+  const scrim = el('<div class="scrim" id="scrim" aria-hidden="true"></div>');
+  const d = el('<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menú completo de la plataforma"></div>');
+  d.innerHTML = `<div class="drawer-head"><b>Dextronauta</b><button class="iconbtn" id="btn-drawer-x" aria-label="Cerrar el menú">${icon('x')}</button></div>` + $('#sidebar').innerHTML;
+  const close = () => { closeDrawer(); document.removeEventListener('keydown', onEsc); };
+  const onEsc = (e) => { if (e.key === 'Escape') close(); };
+  scrim.addEventListener('click', close);
+  d.querySelector('#btn-drawer-x').addEventListener('click', close);
+  d.addEventListener('click', (e) => { if (e.target.closest('.slink')) close(); });
+  document.addEventListener('keydown', onEsc);
+  document.body.appendChild(scrim);
+  document.body.appendChild(d);
+  d.querySelector('.slink') && d.querySelector('.slink').focus();
+}
+function closeDrawer() { const d = $('#drawer'); if (d) d.remove(); const s = $('#scrim'); if (s) s.remove(); }
 
 /* logo: palabra redondeada con línea de EKG encima que se traza sola y pulsa */
 function logoSVG(cls = '') {
@@ -1342,7 +1403,7 @@ class Paper {
     const dur = this.model ? this.model.dur : this.o.duration;
     const sp = this.speed;
     if (this.o.mode === 'leads12') {
-      const labelW = 9, cellDur = dur / 4, cellW = cellDur * sp, rowH = 32, stripH = 42, base = 21, sBase = 25;
+      const labelW = 13, cellDur = dur / 4, cellW = cellDur * sp, rowH = 32, stripH = 42, base = 21, sBase = 25;
       const rows = [];
       let y = 2;
       ECG.LAYOUT12.forEach((row) => {
@@ -1464,8 +1525,8 @@ class Paper {
     g.rows.forEach((r, i) => {
       if (this.o.pulse) body += `<path d="${this.pulsePath(r)}" fill="none" stroke="var(--trace)" stroke-width="${sw}" opacity="0.75"/>`;
       if (this.labels) {
-        const lx = this.o.mode === 'leads12' ? g.labelW / 2 : r.x + 0.6, anchor = this.o.mode === 'leads12' ? 'middle' : 'start';
-        body += `<text x="${lx}" y="${r.y + 4.6}" class="pt-lead" text-anchor="${anchor}">${r.lead}</text>`;
+        const lx = r.x + 0.6, anchor = 'start';
+        body += `<text x="${lx.toFixed(2)}" y="${r.y + 4.6}" class="pt-lead" text-anchor="${anchor}">${r.lead}</text>`;
         if (r.kind === 'strip' && this.model) {
           for (let s = Math.ceil(r.t0 + 0.001); s < r.t1; s++) { const x = this.xOf(r, s); body += `<path d="M${x.toFixed(2)} ${(r.y + r.h - 1.6).toFixed(2)}v1.2" stroke="var(--muted)" stroke-width="0.15" opacity="0.8"/><text x="${x.toFixed(2)}" y="${(r.y + r.h - 2.4).toFixed(2)}" class="pt-tick" text-anchor="middle">${s}s</text>`; }
           body += `<text x="${(r.x + r.w - 0.5).toFixed(2)}" y="${r.y + 4.6}" class="pt-tick" text-anchor="end">${sp} mm/s · ${gain} mm/mV</text>`;
@@ -3563,7 +3624,7 @@ route('/mapa', (main, arg) => {
   <h1>Mapa de infartos</h1>
   <p class="muted">Elige una pared y te digo qué arteria la irriga y qué derivaciones la miran. Después cambia de modo para entrenarlo al revés: del trazo a la pared, de memoria en ambos sentidos o contra el reloj.</p>
   ${fuente(INFARTO.dominancia)}
-  <div class="tabs no-print" role="tablist" aria-label="Modos del mapa" id="mm-tabs">${[['explorar', 'Explorar', 'map'], ['trazo', 'Del trazo a la pared', 'activity'], ['tarjetas', 'Tarjetas en dos direcciones', 'swap'], ['reloj', 'Contra el reloj', 'clock']].map(([id, t, ic], i) => `<button role="tab" aria-selected="${i === 0}" data-modo="${id}">${icon(ic, 'sm')}${t}</button>`).join('')}</div>
+  <div class="tabs no-print" role="tablist" aria-label="Modos del mapa" id="mm-tabs">${[['explorar', 'Explorar', 'map'], ['trazo', 'Del trazo a la pared', 'activity'], ['tarjetas', 'Tarjetas en dos direcciones', 'cards'], ['reloj', 'Contra el reloj', 'clock']].map(([id, t, ic], i) => `<button role="tab" aria-selected="${i === 0}" data-modo="${id}">${icon(ic, 'sm')}${t}</button>`).join('')}</div>
   <div class="map-grid">
     <section class="card tight"><h2 class="sr-only">Corazón</h2><div id="mm-corazon" class="schema-box"></div>
       <div class="leadtabs" id="mm-leads" role="group" aria-label="Derivaciones"></div></section>
@@ -3672,7 +3733,7 @@ route('/mapa', (main, arg) => {
       fin = true;
       if (timerId) { clearInterval(timerId); timerId = null; }
       const w = wallOf(cur), ok = elegida === cur;
-      $$('[data-w]', opts).forEach((b) => { b.disabled = true; b.classList.add(b.dataset.w === cur ? 'ok' : b.dataset.w === elegida ? 'bad' : ''); });
+      $$('[data-w]', opts).forEach((b) => { b.disabled = true; const cls = b.dataset.w === cur ? 'ok' : b.dataset.w === elegida ? 'bad' : ''; if (cls) b.classList.add(cls); });
       const sube = cur !== 'posterior';
       paper.mark(w.derivaciones.map((l) => ({ frame: true, lead: l, color: sube ? 'var(--red)' : 'var(--cyan)', label: sube ? 'ST ↑' : 'ST ↓ · R alta' })));
       paintWalls(heart, WALL_SHAPES[cur]);
@@ -3742,12 +3803,1034 @@ route('/mapa', (main, arg) => {
   cleanup = () => { if (timerId) clearInterval(timerId); };
 });
 
+/* ============ DEXTRONAUTA · mapa del eje cardíaco: flecha arrastrable, calculadora y práctica ============ */
+const EJE6 = [['DI', 0], ['DII', 60], ['DIII', 120], ['aVF', 90], ['aVL', -30], ['aVR', -150]];
+const ejeZoneTxt = (a) => { const z = ECG.axisZone(a); return EJE.zonas.find((x) => x.id === z) || EJE.zonas[0]; };
+const polaridad = (ang, deg) => { let d = ang - deg; while (d > 180) d -= 360; while (d < -180) d += 360; const ad = Math.abs(d); if (ad < 88) return '+'; if (ad > 92) return '−'; return '±'; };
+
+route('/eje', (main) => {
+  TITLES['/eje'] = 'Mapa del eje cardíaco';
+  main.innerHTML = `
+  <div class="kicker">Herramienta · sistema hexaxial</div>
+  <h1>Mapa del eje</h1>
+  <p class="muted">Arrastra la flecha (o muévela con las flechas del teclado) y mira qué cuadrante ocupa el eje y cómo se ven DI y aVF. Después usa el modo inverso, la calculadora de cuatro pasos y la práctica con diez trazos.</p>
+  <div class="map-grid">
+    <section class="card tight"><h2 class="sr-only">Círculo hexaxial</h2><div id="ej-svg" class="hexdrag"></div>
+      <div class="hex-vals" aria-live="polite"><div><span class="kicker">Ángulo</span><b class="fig c-amber" id="ej-ang">+40°</b></div><div><span class="kicker">Zona</span><b id="ej-zona"></b></div><div><span class="kicker">DI</span><b id="ej-di">+</b></div><div><span class="kicker">aVF</span><b id="ej-avf">+</b></div></div>
+      <div class="mini" id="ej-minis"></div>
+      <p class="small muted mb0">Teclado: ← y ↓ restan 5°, → y ↑ suman 5°. Con Mayús movéis de 1° en 1°.</p>
+    </section>
+    <section id="ej-info"></section>
+  </div>
+  <section class="card mt"><h2>Modo inverso: de los cuadrantes al eje</h2>
+    <p class="muted small">Elige el signo del QRS en DI y aVF y te muestro el cuadrante en el que puede estar el eje.</p>
+    ${['DI', 'aVF'].map((l) => `<div class="row" style="gap:10px;margin-bottom:8px"><span class="mono" style="width:36px">${l}</span><span class="chipsel" data-inv="${l}">${['+', '−', '±'].map((s) => `<button data-s="${s}" aria-pressed="${(l === 'DI' ? '+' : '+') === s}">${s}</button>`).join('')}</span></div>`).join('')}
+    <div id="ej-inv" aria-live="polite"></div>
+  </section>
+  <section class="card mt"><h2>Calculadora en cuatro pasos</h2>
+    <p class="muted small">El método del examen: 1) encuentra la derivación más isodifásica; 2) mira su ángulo en el círculo; 3) los candidatos están a 90° de ella; 4) elige el que apunta hacia la derivación más positiva.</p>
+    <div class="row" style="gap:12px;flex-wrap:wrap">
+      <label class="small">1 · Isodifásica <select id="ec-iso">${EJE6.map(([l]) => `<option>${l}</option>`).join('')}</select></label>
+      <label class="small">4 · Más positiva <select id="ec-pos">${EJE6.map(([l]) => `<option>${l}</option>`).join('')}</select></label>
+      <button class="btn btn-soft btn-sm" id="ec-ejemplo">Ver el ejemplo de +30°</button>
+    </div>
+    <ol class="steps mt" id="ec-steps"></ol>
+    <div id="ec-res" aria-live="polite"></div>
+  </section>
+  <section class="card mt"><h2>Práctica: diez trazos con eje al azar</h2>
+    <p class="muted small">Cada trazo muestra las seis derivaciones de los miembros. Elige la zona y, si te atreves, escribe el ángulo (tolerancia ±15°). La corrección se dibuja en el mapa.</p>
+    <div class="pz-top"><div class="score"><div><div class="kicker">Aciertos</div><div class="count" id="ep-ok">0</div></div><div class="small muted">de <b id="ep-n">0</b></div></div><button class="btn btn-soft btn-sm" id="ep-nuevo">Otro trazo</button></div>
+    <div class="mini" id="ep-trazos"></div>
+    <div class="chipsel mt" id="ep-zonas" role="group" aria-label="Elige la zona">${EJE.zonas.map((z) => `<button data-z="${z.id}">${z.nombre}</button>`).join('')}</div>
+    <div class="row mt" style="gap:8px"><input id="ep-ang" type="number" inputmode="numeric" placeholder="Ángulo en grados (opcional)" style="max-width:240px" aria-label="Ángulo en grados"><button class="btn btn-primary btn-sm" id="ep-listo">Responder</button></div>
+    <div id="ep-fb" aria-live="polite"></div>
+  </section>
+  <section class="card mt"><h2>Causas frecuentes por zona</h2>
+    <div class="grid">${EJE.zonas.map((z) => `<div class="card"><h3 class="ez-${z.id}" style="margin-bottom:6px">${z.nombre} <span class="mono small dim">${z.rango}</span></h3><ul class="stack" style="gap:4px">${z.causas.map((c) => `<li class="small">${esc(c)}</li>`).join('')}</ul></div>`).join('')}</div>
+  </section>`;
+
+  /* ---------- círculo arrastrable ---------- */
+  const svgBox = $('#ej-svg', main);
+  const SIZE = 360, CX = SIZE / 2, CY = SIZE / 2, R = SIZE * 0.38;
+  svgBox.innerHTML = `<svg id="ej-hex" class="schema" viewBox="0 0 ${SIZE} ${SIZE}" role="application" aria-label="Círculo hexaxial con una flecha arrastrable que indica el eje eléctrico" tabindex="0">${SCHEMA.hexaxial({ size: SIZE, raw: true, id: 'ej' })}<g id="ej-ghost"></g><g id="ej-arrow"></g></svg>`;
+  const svg = $('#ej-hex', main);
+  let ang = 40;
+  function drawArrow() {
+    const [x, y] = SCHEMA.hexPoint(CX, CY, R * 0.86, ang);
+    $('#ej-arrow', svg).innerHTML = `<line x1="${CX}" y1="${CY}" x2="${x}" y2="${y}" class="hex-flecha ej-live"/><circle cx="${x}" cy="${y}" r="9" class="hex-punta ej-live"/><circle cx="${x}" cy="${y}" r="18" fill="transparent" class="ej-handle"/>`;
+  }
+  function ghost(a) { const [x, y] = SCHEMA.hexPoint(CX, CY, R * 0.86, a); $('#ej-ghost', svg).innerHTML = `<line x1="${CX}" y1="${CY}" x2="${x}" y2="${y}" class="hex-flecha" stroke-dasharray="4 3"/><circle cx="${x}" cy="${y}" r="7" class="hex-punta"/>`; }
+  function render() {
+    drawArrow();
+    const z = ejeZoneTxt(ang);
+    $('#ej-ang', main).textContent = (ang >= 0 ? '+' : '') + ang + '°';
+    const zb = $('#ej-zona', main); zb.textContent = z.nombre; zb.className = 'ez-' + z.id;
+    const pdi = polaridad(ang, 0), pavf = polaridad(ang, 90);
+    $('#ej-di', main).textContent = pdi; $('#ej-avf', main).textContent = pavf;
+    $('#ej-minis', main).innerHTML = EJE6.filter(([l]) => l === 'DI' || l === 'aVF').map(([l]) => `<div><span class="small mono">${l}</span>${miniStrip({ axis: ang, seed: 1 }, { lead: l, dur: 2, alt: 'Mini trazo de ' + l + ' con el eje actual' })}</div>`).join('');
+    $('#ej-info', main).innerHTML = infoZona(z, ang);
+  }
+  function infoZona(z, a) {
+    return `<div class="card"><h2>Eje ${z.nombre}</h2><p class="mono small c-amber">${z.rango} · ahora en ${a >= 0 ? '+' : ''}${a}°</p><p>${z.causas[0]}</p>
+      ${z.causas.length > 1 ? `<h3>Causas frecuentes</h3><ul class="stack" style="gap:4px">${z.causas.slice(1).map((c) => `<li class="small">${esc(c)}</li>`).join('')}</ul>` : ''}
+      <div class="mini mt">${[['DI', 0], ['DII', 60], ['DIII', 120], ['aVF', 90], ['aVL', -30], ['aVR', -150]].map(([l, d]) => `<div><span class="small mono">${l} ${polaridad(a, d)}</span>${miniStrip({ axis: a, seed: 1 }, { lead: l, dur: 1.6, alt: 'Trazo de ' + l + ' con este eje' })}</div>`).join('')}</div></div>`;
+  }
+  const setAngle = (a) => { ang = ((Math.round(a) % 360) + 540) % 360 - 180; render(); };
+  svg.addEventListener('pointerdown', (e) => {
+    svg.setPointerCapture(e.pointerId);
+    const move = (ev) => {
+      const rect = svg.getBoundingClientRect();
+      const sc = SIZE / rect.width;
+      const x = (ev.clientX - rect.left) * sc - CX, y = (ev.clientY - rect.top) * sc - CY;
+      setAngle(Math.atan2(-y, x) * 180 / Math.PI);
+    };
+    move(e);
+    svg.addEventListener('pointermove', move);
+    svg.addEventListener('pointerup', () => svg.removeEventListener('pointermove', move), { once: true });
+  });
+  svg.addEventListener('keydown', (e) => {
+    const paso = e.shiftKey ? 1 : 5;
+    if (['ArrowRight', 'ArrowUp'].includes(e.key)) { e.preventDefault(); setAngle(ang + paso); }
+    if (['ArrowLeft', 'ArrowDown'].includes(e.key)) { e.preventDefault(); setAngle(ang - paso); }
+  });
+  render();
+
+  /* ---------- modo inverso ---------- */
+  function renderInv() {
+    const sd = $('[data-inv="DI"] [aria-pressed="true"]', main)?.dataset.s || '+';
+    const sa = $('[data-inv="aVF"] [aria-pressed="true"]', main)?.dataset.s || '+';
+    const cuad = [];
+    for (let a = -180; a < 180; a++) { if (match(polaridad(a, 0), sd) && match(polaridad(a, 90), sa)) cuad.push(a); }
+    const zonas = [...new Set(cuad.map((a) => ECG.axisZone(a)))];
+    const mids = cuad.filter((a, i, arr) => i === 0 || a - arr[i - 1] > 15);
+    $('#ej-inv', main).innerHTML = `<div class="callout ${zonas.length === 1 ? 'ok' : 'nota'}"><div class="ct">${icon('compass')}DI ${sd} y aVF ${sa}</div>
+      <p>${zonas.length ? 'El eje puede estar en: <b>' + zonas.map((z) => EJE.zonas.find((x) => x.id === z).nombre).join('</b> o <b>') + '</b>.' : 'No hay ningún eje con esa combinación: revisa los signos.'}</p>
+      <p class="small mb0">Rangos posibles: ${mids.length ? mids.map((a) => (a > 0 ? '+' : '') + a + '°').join(', ') : '—'} (ejemplos representativos).</p></div>`;
+    ghost(mids[0]);
+  }
+  const match = (p, s) => p === s || (s === '±' && p === '±');
+  $$('[data-inv]', main).forEach((box) => box.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    $$('[data-s]', box).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    renderInv();
+  }));
+  renderInv();
+
+  /* ---------- calculadora en 4 pasos ---------- */
+  const ANG6 = Object.fromEntries(EJE6.map(([l, a]) => [l, a]));
+  function calc(iso, pos, pasos = []) {
+    const ai = ANG6[iso] ?? iso, ap = ANG6[pos] ?? pos;
+    const c1 = ((ai + 90 + 540) % 360) - 180, c2 = ((ai - 90 + 540) % 360) - 180;
+    const elige = (Math.abs(((c1 - ap + 540) % 360) - 180) <= 90) ? c1 : c2;
+    pasos.push(`La más isodifásica es <b>${iso}</b> (${ai >= 0 ? '+' : ''}${ai}°): su QRS neto es casi cero.`);
+    pasos.push(`El eje está a 90° de esa derivación: candidatos <b>${c1 >= 0 ? '+' : ''}${c1}°</b> y <b>${c2 >= 0 ? '+' : ''}${c2}°</b>.`);
+    pasos.push(`La derivación más positiva es <b>${pos}</b> (${ap >= 0 ? '+' : ''}${ap}°): el eje se inclina hacia ella.`);
+    pasos.push(`Respuesta: <b class="c-amber">${elige >= 0 ? '+' : ''}${elige}°</b> — zona ${ejeZoneTxt(elige).nombre.toLowerCase()}.`);
+    $('#ec-steps', main).innerHTML = pasos.map((p) => `<li>${p}</li>`).join('');
+    const okPos = Math.abs(((elige - ap + 540) % 360) - 180) <= 90;
+    $('#ec-res', main).innerHTML = okPos ? callout('ok', 'Coherente', `Con ese eje, ${pos} es positiva y ${iso} isodifásica. En el mapa: arrástralo a ${elige >= 0 ? '+' : ''}${elige}° y comprueba.`) : callout('alerta', 'Revisa tus elecciones', `Con un eje de ${elige >= 0 ? '+' : ''}${elige}° la derivación ${pos} sería negativa. Revisa el paso 4.`);
+    bump('ejeCalc');
+  }
+  $('#ec-iso', main).addEventListener('change', () => calc($('#ec-iso', main).value, $('#ec-pos', main).value));
+  $('#ec-pos', main).addEventListener('change', () => calc($('#ec-iso', main).value, $('#ec-pos', main).value));
+  $('#ec-ejemplo', main).addEventListener('click', () => { $('#ec-iso', main).value = 'DIII'; $('#ec-pos', main).value = 'DI'; calc('DIII', 'DI', ['<b>Ejemplo del examen:</b> DI y aVF positivos, DIII isodifásica. 120 − 90 = +30°.']); });
+  calc('DIII', 'DI', ['<b>Ejemplo del examen:</b> DI y aVF positivos, DIII isodifásica. 120 − 90 = +30°.']);
+
+  /* ---------- práctica con 10 trazos ---------- */
+  let ok = 0, hechas = 0, cur = null, fin = false;
+  const pb = $('#ep-trazos', main);
+  function nuevo() {
+    fin = false; hechas++;
+    $('#ep-n', main).textContent = hechas;
+    cur = Math.round(rnd(-170, 179));
+    if (Math.abs(cur % 30) < 6) cur += 8;
+    pb.innerHTML = EJE6.map(([l]) => `<div><span class="small mono">${l}</span>${miniStrip({ axis: cur, seed: 2 + Math.floor(Math.random() * 999), rate: Math.round(rnd(60, 90)) }, { lead: l, dur: 1.6, alt: 'Trazo de ' + l + ' para deducir el eje' })}</div>`).join('');
+    $('#ep-fb', main).innerHTML = '';
+    $('#ep-ang', main).value = '';
+    $$('[data-z]', main).forEach((b) => { b.disabled = false; b.classList.remove('ok', 'bad'); });
+    drawArrow();
+  }
+  function responder(zonaId, angTxt) {
+    if (fin) return; fin = true;
+    const zonaOk = ECG.axisZone(cur) === zonaId;
+    const numOk = angTxt != null && Math.abs(((Number(angTxt) - cur + 540) % 360) - 180) <= 15;
+    const bien = zonaOk && (angTxt == null || numOk);
+    $$('[data-z]', main).forEach((b) => { b.disabled = true; const cls = b.dataset.z === ECG.axisZone(cur) ? 'ok' : b.dataset.z === zonaId ? 'bad' : ''; if (cls) b.classList.add(cls); });
+    ghost(cur);
+    if (bien) { ok++; $('#ep-ok', main).textContent = ok; logSkill('eje', 1); bump('axisOk'); addXP(5); }
+    else logSkill('eje', 0);
+    logHeat('eje:' + ECG.axisZone(cur), bien);
+    const z = ejeZoneTxt(cur);
+    $('#ep-fb', main).innerHTML = `<div class="callout ${bien ? 'ok' : 'alerta'}"><div class="ct">${icon(bien ? 'check' : 'alert')}${bien ? 'Correcto' : 'Era ' + (cur >= 0 ? '+' : '') + cur + '° (' + z.nombre.toLowerCase() + ')'}</div>
+      <p><b>Por qué:</b> DI ${polaridad(cur, 0)} y aVF ${polaridad(cur, 90)} → ${z.nombre}. ${esc(z.causas[0])}</p>
+      ${angTxt != null && !numOk ? `<p class="small muted">Tu ángulo ${angTxt}° se fue del rango ±15°. Busca primero la derivación isodifásica entre las seis tiras.</p>` : ''}
+      ${!zonaOk && angTxt == null ? `<p class="small muted">Comprueba los signos de DI y aVF en las tiras antes de elegir.</p>` : ''}
+      <button class="btn btn-primary btn-sm" data-next>Otro trazo${icon('right', 'sm')}</button></div>`;
+    $('#ep-fb', main).querySelector('[data-next]').addEventListener('click', nuevo);
+  }
+  $('#ep-zonas', main).addEventListener('click', (e) => { const b = e.target.closest('[data-z]'); if (b && !fin) responder(b.dataset.z, $('#ep-ang', main).value === '' ? null : $('#ep-ang', main).value); });
+  $('#ep-listo', main).addEventListener('click', () => { if (!fin) responder(null, $('#ep-ang', main).value === '' ? null : $('#ep-ang', main).value); });
+  $('#ep-nuevo', main).addEventListener('click', nuevo);
+  nuevo();
+});
+
+/* ============ DEXTRONAUTA · repositorio de EKG: los 26 trazados de la carpeta del Drive ============ */
+/* reconocimiento por nombre del archivo: grupo, título y qué mirar */
+const EKG_REPO = [
+  { id: '1_ekg_normal', g: 'normal', breve: 'Ritmo sinusal dentro de límites normales: la referencia contra la que comparas todo lo demás.' },
+  { id: '1_bradicardia_sinusal', g: 'ritmo', breve: 'Sinusal por debajo de 60 lpm: P antes de cada QRS, pero el R-R se alarga.' },
+  { id: '1_taquicardia_sinusal', g: 'ritmo', breve: 'Sinusal por encima de 100 lpm: P antes de cada QRS y R-R menor de 3 cuadrados grandes.' },
+  { id: '1_fibrilacion_auricular', g: 'ritmo', breve: 'Sin ondas P, línea de base ondulante y R-R irregularmente irregular.' },
+  { id: '1_flutter_auricular', g: 'ritmo', breve: 'Ondas F en diente de sierra a unos 300 lpm, con conducción 2:1, 4:1 o variable.' },
+  { id: '1_taquicardia_paroxistica_supraventricular', g: 'ritmo', breve: 'Taquicardia regular de QRS estrecho, 150 a 250 lpm, con P oculta o retrógrada.' },
+  { id: '1_taquicardia_ventricular_monomorfica', g: 'ritmo', breve: 'Taquicardia regular de QRS ancho con complejos idénticos entre sí.' },
+  { id: '1_torsades_de_pointes_o_taquicardia_ventricular_polimorfica', g: 'ritmo', breve: 'TV polimórfica cuyos complejos giran alrededor de la línea de base, sobre QT largo.' },
+  { id: '1_fibrilacion_ventricular', g: 'ritmo', breve: 'Actividad ventricular caótica sin QRS identificables: es un ritmo de paro cardíaco.' },
+  { id: '1_bloqueo_auriculoventricular_de_1er_grado', g: 'bloqueo', breve: 'PR de 0,20 s o más, con cada P seguida de su QRS: la conducción va lenta pero no se pierde.' },
+  { id: '1_bloqueo_auriculoventricular_de_2do_grado_morbitz_tipo_i', g: 'bloqueo', breve: 'El PR se alarga latido a latido hasta que una P no conduce: grupos con pausa.' },
+  { id: '1_bloqueo_auriculoventricular_de_2do_grado_morbitz_tipo_ii', g: 'bloqueo', breve: 'PR constante y, de golpe, una P que no conduce. El QRS suele ser ancho.' },
+  { id: '1_bloqueo_auriculoventricular_de_3er_grado', g: 'bloqueo', breve: 'Disociación auriculoventricular: aurículas y ventrículos laten cada uno a su ritmo.' },
+  { id: '1_bloqueo_de_rama_derecha', g: 'bloqueo', breve: 'QRS ancho con rsR′ en V1 y S ancha y empastada en DI y V6.' },
+  { id: '1_bloqueo_de_rama_izquierda', g: 'bloqueo', breve: 'QRS ancho con R ancha y mellada en DI, aVL, V5 y V6, y rS o QS en V1.' },
+  { id: '1_sindrome_wolff_parkinson_white', g: 'bloqueo', breve: 'PR corto, onda delta al inicio del QRS y QRS ancho por la vía accesoria.' },
+  { id: '1_infarto_agudo_de_miocardio_anterior_extenso', g: 'isquemia', breve: 'ST elevado de V1 a V6 y en DI y aVL, con recíprocos inferiores. Descendente anterior proximal.' },
+  { id: '1_infarto_agudo_de_miocardio_anteroseptal', g: 'isquemia', breve: 'ST elevado de V1 a V4: tabique y pared anterior. Descendente anterior.' },
+  { id: '1_infarto_agudo_de_miocardio_inferior', g: 'isquemia', breve: 'ST elevado en DII, DIII y aVF, con descenso en DI y aVL. Coronaria derecha casi siempre.' },
+  { id: '1_infarto_agudo_de_miocardio_lateral', g: 'isquemia', breve: 'ST elevado en DI, aVL, V5 y V6, con recíprocos inferiores y en V1–V3.' },
+  { id: '1_infarto_agudo_de_miocardio_lateral_alto', g: 'isquemia', breve: 'ST elevado limitado a DI y aVL, con recíprocos en DII, DIII y aVF. Rama diagonal o marginal.' },
+  { id: '1_sindrome_de_takotsubo', g: 'isquemia', breve: 'T profundamente negativas en precordiales y QT largo, imitando un infarto anterior.' },
+  { id: '1_hiperkalemia', g: 'metabolico', breve: 'T altas, picudas y de base estrecha; después QRS ancho, pérdida de P y patrón sinusoidal.' },
+  { id: '1_hipokalemia', g: 'metabolico', breve: 'Descenso del ST, T aplanadas y ondas U prominentes, mejor vistas en V2 y V3.' },
+  { id: '1_pericarditis', g: 'metabolico', breve: 'Elevación difusa y cóncava del ST con descenso del PR; solo aVR va al revés.' },
+  { id: '1_dextrocardia', g: 'otros', breve: 'P, QRS y T negativos en DI, progresión de R invertida en las precordiales y eje a la derecha.' },
+];
+const EKG_GRUPOS = { normal: 'Normal', ritmo: 'Ritmos y arritmias', bloqueo: 'Bloqueos y preexcitación', isquemia: 'Isquemia e infarto', metabolico: 'Metabólicos y pericardio', otros: 'Otros hallazgos' };
+const ekgDe = (id) => EKG_REPO.find((e) => e.id === id);
+
+function ekgCard(e) {
+  const im = IMG[e.id];
+  return `<a class="card ekcard" href="#/ekgs/${e.id}"><img src="${im.src}" alt="${esc(im.alt)}" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--line)"><h3 style="font-size:1.02rem">${esc(im.titulo)}</h3><p class="small muted mb0">${esc(e.breve)}</p><div class="tags mt">${[(e.mods || [])[0] ? `<span class="chip">M${(e.mods || [])[0]}</span>` : '', `<span class="chip">${EKG_GRUPOS[e.g]}</span>`, im.nota ? '<span class="chip amber">Revisar con tu profesor</span>' : ''].filter(Boolean).join('')}</div></a>`;
+}
+
+route('/ekgs', (main, arg) => {
+  const id = (arg || '').split('/')[0];
+  if (!id) return vistaLista(main);
+  return vistaDetalle(main, id);
+});
+
+function vistaLista(main) {
+  TITLES['/ekgs'] = 'Repositorio de EKG';
+  main.innerHTML = `
+  <div class="kicker">Tu carpeta · extraída del Drive</div>
+  <h1>Repositorio de EKG</h1>
+  <p class="muted">Los 26 electrocardiogramas de tu carpeta, reconocidos por el nombre del archivo y organizados por grupo. Toca uno para verlo en grande, con acercamiento a 2×, puntos de explicación y el modo «ocultar el diagnóstico».</p>
+  <div class="row between no-print" style="flex-wrap:wrap;gap:10px">
+    <div class="chipsel" id="ek-gs" role="group" aria-label="Filtrar por grupo"><button data-g="todos" aria-pressed="true">Todos (26)</button>${Object.entries(EKG_GRUPOS).map(([g, t]) => `<button data-g="${g}">${t}</button>`).join('')}</div>
+    <input id="ek-q" type="search" placeholder="Buscar: FA, Mobitz, inferior…" aria-label="Buscar por nombre" style="max-width:280px">
+  </div>
+  <div class="grid mt" id="ek-grid"></div>
+  ${nota('De dónde salen', 'Los archivos se descargaron de la carpeta de Google Drive que compartiste y se optimizaron a un máximo de 1600 px y WebP calidad 82 (de 28,5 MB a 4,5 MB). El esquema «Ejecardiaco» no es un EKG: se usa en el módulo 4 de derivaciones y eje.')}`;
+
+  const grid = $('#ek-grid', main), q = $('#ek-q', main);
+  let grupo = 'todos';
+  function filtro() {
+    const t = (q.value || '').toLowerCase().trim();
+    grid.innerHTML = EKG_REPO.filter((e) => (grupo === 'todos' || e.g === grupo) && (!t || (e.id + ' ' + e.breve + ' ' + (IMG[e.id]?.titulo || '')).toLowerCase().includes(t))).map(ekgCard).join('') || '<p class="muted">Nada coincide con esa búsqueda. Prueba con otra palabra: los archivos usan la grafía del nombre original (p. ej. «morbitz»).</p>';
+  }
+  $('#ek-gs', main).addEventListener('click', (e) => {
+    const b = e.target.closest('[data-g]'); if (!b) return;
+    grupo = b.dataset.g;
+    $$('#ek-gs [data-g]', main).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    filtro();
+  });
+  q.addEventListener('input', filtro);
+  filtro();
+}
+
+function vistaDetalle(main, id) {
+  const e = ekgDe(id), im = IMG[id];
+  if (!e || !im) { main.innerHTML = `<div class="card"><h2>Ese EKG no está en el repositorio</h2><a class="btn btn-primary" href="#/ekgs">Volver al repositorio</a></div>`; return; }
+  TITLES['/ekgs'] = im.titulo + ' · Repositorio de EKG';
+  const idx = EKG_REPO.indexOf(e), prev = EKG_REPO[idx - 1], next = EKG_REPO[idx + 1];
+  main.innerHTML = `
+  <div class="row between no-print"><a class="btn btn-ghost btn-sm" href="#/ekgs">${icon('left', 'sm')}Los 26 EKG</a><span class="chip">${EKG_GRUPOS[e.g]}</span></div>
+  <h1 class="mt">${esc(im.titulo)}</h1>
+  <p class="muted">${esc(e.breve)} ${e.mods && e.mods.length ? `Lo trabajamos en el <a href="#/modulo/${e.mods[0]}">módulo ${e.mods[0]}</a>.` : ''}</p>
+  <div id="ek-fig"></div>
+  <div class="row between mt no-print">${prev ? `<a class="btn btn-ghost btn-sm" href="#/ekgs/${prev.id}">${icon('left', 'sm')}${esc(IMG[prev.id].titulo)}</a>` : '<span></span>'}${next ? `<a class="btn btn-ghost btn-sm" href="#/ekgs/${next.id}">${esc(IMG[next.id].titulo)}${icon('right', 'sm')}</a>` : ''}</div>
+  ${im.nota ? `<details class="callout nota mt"><summary class="ct" style="cursor:pointer">${icon('info')}Cómo se verificó esta imagen</summary><p class="mb0">${esc(im.nota)}</p></details>` : ''}`;
+  $('#ek-fig', main).appendChild(imageFigure(id));
+}
+
+/* ============ DEXTRONAUTA · papel milimetrado: laboratorio de medidas, constructor y galería ============ */
+route('/papel', (main) => {
+  TITLES['/papel'] = 'Papel milimetrado interactivo';
+  main.innerHTML = `
+  <div class="kicker">Herramienta · escala real: 1 mm = 0,04 s y 0,1 mV</div>
+  <h1>Papel milimetrado</h1>
+  <p class="muted">Un trazo a escala real con todas las herramientas: compás de dos puntos, acercamiento de 0,5× a 8×, capas de ondas y segmentos, etiquetado por toque y cambio de velocidad y ganancia. Abajo, un constructor para ver cómo cambia el trazado y la galería de patrones.</p>
+  <div class="card tight">
+    <div class="pz-top"><div><h2 style="margin-bottom:2px">Tira de DII</h2><p class="small muted mb0">Toca cualquier onda, segmento o intervalo para que te lo explique; con el compás mides dos puntos.</p></div>
+    <div class="leadtabs" id="pp-leads" role="group" aria-label="Derivación de la tira">${Object.keys(ECG.LIDX).map((l) => `<button data-l="${l}" aria-pressed="${l === 'DII'}">${l}</button>`).join('')}</div></div>
+    <div id="pp-mount"></div>
+  </div>
+  <section class="card mt"><h2>Constructor de ondas</h2>
+    <p class="muted small">Mueve los deslizadores y mira qué cambia en el trazado. El aviso de abajo te dice cómo se leería ese trazo.</p>
+    <div class="pz" style="grid-template-columns:minmax(0,1fr)"><div class="pz-grid-controls">
+      ${[['pr', 'Intervalo PR', 0.04, 0.4, 0.005, 's'], ['qrs', 'Ancho del QRS', 0.04, 0.2, 0.005, 's'], ['qt', 'Intervalo QT', 0.24, 0.6, 0.005, 's'], ['ampP', 'Amplitud de la P', 0, 0.35, 0.01, 'mV'], ['ampR', 'Amplitud de la R', 0.2, 3.5, 0.05, 'mV'], ['ampT', 'Amplitud de la T', 0, 1.4, 0.05, 'mV'], ['st', 'Nivel del ST', -0.25, 0.4, 0.01, 'mV'], ['rr', 'R-R (frecuencia)', 0.33, 1.5, 0.01, 's']].map(([k, t, mn, mx, st, u]) => `
+      <label class="prange"><span class="mono small">${t} <b class="c-amber" id="pb-${k}"></b> ${u}</span><input type="range" id="ps-${k}" min="${mn}" max="${mx}" step="${st}" aria-label="${t}"></label>`).join('')}
+    </div>
+    <div id="pb-mount" class="mt"></div>
+    <div id="pb-msg" aria-live="polite"></div></div>
+  </section>
+  <section class="card mt"><h2>Galería de patrones</h2>
+    <p class="muted small">Veintitrés trazados generados a escala real. Toca uno para abrirlo en la tira de arriba y poder medirlo.</p>
+    <div class="galeria" id="pp-gal">${GALERIA.map((g) => `<button class="galcard" data-gal="${g.id}"><span class="mono small c-red">${esc(g.nombre)}</span><div class="mini">${miniStrip(g.cfg, { lead: g.lead, dur: Math.min(g.dur, 3), alt: 'Miniatura del patrón ' + g.nombre })}</div></button>`).join('')}</div>
+    <div id="pp-exp" aria-live="polite"></div>
+  </section>`;
+
+  /* tira principal */
+  const mount = $('#pp-mount', main);
+  const paper = new Paper(mount, { mode: 'strip', lead: 'DII', heightMM: 44, duration: 10 });
+  mount.insertBefore(paper.toolbar(), mount.firstChild);
+  paper.setModel(ECG.synth({ rate: 72, axis: 40, seed: 1 }, 10));
+  const info = paperInfoPanel();
+  mount.appendChild(info);
+  mount.insertBefore(el('<p class="small muted" style="margin:8px 0 0">Toca una onda para etiquetarla.</p>'), mount.firstChild);
+  paper.o.onPick = (d) => { fillPaperInfo(info, d); mount.querySelector('p.small').hidden = true; };
+  $('#pp-leads', main).addEventListener('click', (e) => {
+    const b = e.target.closest('[data-l]'); if (!b) return;
+    $$('#pp-leads [data-l]', main).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    paper.setLead(b.dataset.l);
+  });
+
+  /* constructor */
+  const DEF = { pr: 0.16, qrs: 0.09, qt: 0.38, ampP: 0.12, ampR: 1.3, ampT: 0.4, st: 0, rr: 0.8 };
+  const pbPaper = new Paper($('#pb-mount', main), { mode: 'strip', lead: 'DII', heightMM: 40, duration: 4, labels: false });
+  function build() {
+    const v = {};
+    for (const k of Object.keys(DEF)) v[k] = Number($('#ps-' + k, main).value);
+    for (const k of Object.keys(DEF)) $('#pb-' + k, main).textContent = k === 'rr' ? fmt(60 / v.rr, 0) + ' lpm' : fmt(v[k], k.startsWith('amp') || k === 'st' ? 2 : 3);
+    pbPaper.setModel(ECG.synth({ rate: Math.round(60 / v.rr), pr: v.pr, qrs: v.qrs, qt: v.qt, pAmp: v.ampP / 0.12, qrsAmp: v.ampR / 1.3, tAmp: v.ampT / 0.4, pericarditis: v.st / 0.12, axis: 40, seed: 1 }, 4));
+    $('#pb-msg', main).innerHTML = builderMsg(v);
+  }
+  for (const k of Object.keys(DEF)) { const inp = $('#ps-' + k, main); inp.value = DEF[k]; inp.addEventListener('input', build); }
+  function builderMsg(v) {
+    const out = [];
+    out.push(v.pr < 0.12 ? ['alerta', `PR de ${fmt(v.pr, 3)} s: por debajo de 0,12 s piensa en preexcitación (onda delta) o en un ritmo de la unión.`] : v.pr > 0.2 ? ['alerta', `PR de ${fmt(v.pr, 2)} s: bloqueo AV de primer grado.`] : ['ok', `PR de ${fmt(v.pr, 2)} s: dentro del rango normal (0,12 a 0,20 s).`]);
+    out.push(v.qrs >= 0.12 ? ['alerta', `QRS de ${fmt(v.qrs, 2)} s: ancho. Piensa en bloqueo de rama, origen ventricular o preexcitación.`] : ['ok', `QRS de ${fmt(v.qrs, 2)} s: estrecho, conducción intraventricular normal.`]);
+    const qtc = v.qt / Math.sqrt(v.rr);
+    out.push(qtc > 0.46 ? ['alerta', `QT ${fmt(v.qt, 2)} s → QTc (Bazett) ≈ ${fmt(qtc, 2)} s: largo. Riesgo de torsades.`] : qtc < 0.34 ? ['alerta', `QTc ≈ ${fmt(qtc, 2)} s: corto.`] : ['ok', `QT ${fmt(v.qt, 2)} s → QTc (Bazett) ≈ ${fmt(qtc, 2)} s: normal.`]);
+    if (v.st > 0.1) out.push(['alerta', `ST de +${fmt(v.st, 2)} mV (${fmt(v.st * 10, 1)} mm): elevación. En dos derivaciones contiguas orienta al infarto; si es cóncava y difusa, a la pericarditis.`]);
+    else if (v.st < -0.05) out.push(['alerta', `ST de ${fmt(v.st, 2)} mV (${fmt(v.st * 10, 1)} mm): descenso. Isquemia subendocárdica o recíproco de una elevación lejana.`]);
+    else out.push(['ok', `ST de ${fmt(v.st, 2)} mV: isoeléctrico.`]);
+    const fc = 60 / v.rr;
+    out.push(fc > 100 ? ['ok', `Frecuencia ${fmt(fc, 0)} lpm: taquicardia sinusal.`] : fc < 60 ? ['ok', `Frecuencia ${fmt(fc, 0)} lpm: bradicardia sinusal.`] : ['ok', `Frecuencia ${fmt(fc, 0)} lpm: dentro del rango normal.`]);
+    return out.map(([t, m]) => `<div class="callout ${t} compact"><p class="mb0">${m}</p></div>`).join('');
+  }
+  build();
+
+  /* galería: abre el patrón en la tira principal */
+  $('#pp-gal', main).addEventListener('click', (e) => {
+    const b = e.target.closest('[data-gal]'); if (!b) return;
+    const g = GALERIA.find((x) => x.id === b.dataset.gal);
+    $$('#pp-gal [data-gal]', main).forEach((x) => x.classList.toggle('on', x === b));
+    paper.setModel(ECG.synth(g.cfg, Math.min(g.dur, 10)));
+    paper.setLead(g.lead);
+    $$('#pp-leads [data-l]', main).forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.l === g.lead)));
+    $('#pp-exp', main).innerHTML = `<div class="callout ok"><div class="ct">${icon('check')}${esc(g.nombre)}</div><p>${esc(g.exp)} Lo monté en la tira de arriba: mide sus intervalos con el compás.</p></div>`;
+    $('#pp-exp', main).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    logHeat('galeria:' + g.id, true);
+  });
+});
+
+/* ============ DEXTRONAUTA · zona práctica: ocho campos, corrección campo por campo ============ */
+const RITMO_OPTS = [
+  ['sinusal', 'Sinusal (P antes de cada QRS)'],
+  ['auricular', 'Auricular organizada (flutter, TPSV)'],
+  ['fa', 'Fibrilación auricular'],
+  ['disociado', 'Disociación AV (bloqueo completo)'],
+  ['ventricular', 'Ventricular'],
+  ['paro', 'Paro (asistolia o FV)'],
+];
+const RITMO_OF = { sinusal: 'sinusal', taquisinusal: 'sinusal', bradisinusal: 'sinusal', bav1: 'sinusal', mobitz1: 'sinusal', mobitz2: 'sinusal', bav3: 'disociado', bcrd: 'sinusal', bcri: 'sinusal', wpw: 'sinusal', hvi: 'sinusal', isq_subendo: 'sinusal', hiperk: 'sinusal', hipok: 'sinusal', pericarditis: 'sinusal', fa: 'fa', flutter: 'auricular', tpsv: 'auricular', tv: 'ventricular', torsades: 'ventricular', fv: 'paro', asistolia: 'paro' };
+const PROF_OPS = [['transmural', 'Transmural (también acepto «mitral»: lesión de todo el espesor)'], ['subepicardica', 'Subepicárdica'], ['subendocardica', 'Subendocárdica']];
+const normTxt = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+const ART_TEST = {
+  inferior: /coronaria derecha|descendente posterior|cd\b/,
+  anterior: /descendente anterior|\bda\b/,
+  anteroseptal: /descendente anterior|\bda\b/,
+  anterior_extenso: /descendente anterior proximal|descendente anterior|\bda\b/,
+  lateral: /circunfleja|\bcx\b|diagonal/,
+  posterior: /coronaria derecha|circunfleja|\bcd\b|\bcx\b/,
+  vd: /coronaria derecha proximal|coronaria derecha|\bcd\b/,
+};
+const NO_MEDIBLE = ['fa', 'fv', 'asistolia'];
+
+route('/practica', (main) => {
+  TITLES['/practica'] = 'Zona práctica';
+  const lv = levelOf(S.xp);
+  main.innerHTML = `
+  <div class="kicker">La función estrella · diagnostica como en el hospital</div>
+  <h1>Zona práctica</h1>
+  <p class="muted">Un EKG de 12 derivaciones y una tira de DII a escala real. Responde los ocho campos en orden y te corrijo uno por uno, sobre el mismo trazo. El trazo siempre queda a la vista: a un lado en escritorio y arriba en el celular.</p>
+  <div class="pz-top">
+    <div class="pz-modes"><span class="kicker">Modo</span><div class="chipsel" id="pz-modos" role="group" aria-label="Modo de estudio">${[['aprender', 'Aprender'], ['practicar', 'Practicar'], ['examen', 'Examen']].map(([m, t], i) => `<button data-m="${m}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div></div>
+    <div class="score"><div><div class="kicker">Nivel ${lv}</div><div class="big">${S.practice.done}<small class="dim" style="font-size:1rem"> casos</small></div></div><div><div class="kicker">Dificultad</div><div class="big" id="pz-diff">${NIVEL_TXT[Math.min(3, S.diff)]}</div></div><button class="btn btn-ghost btn-sm" id="pz-reset" title="Borra el progreso de la zona práctica">${icon('refresh')}Reiniciar</button></div>
+  </div>
+  <div class="pz">
+    <div class="pz-trace"><div class="card tight"><div class="pz-top"><h2 style="margin-bottom:0">El trazo</h2><span class="small dim" id="pz-caso-n"></span></div><div id="pz-paper"></div><p class="small muted" style="padding:8px 16px 14px;margin:0">Acércate con el zoom y mide con el compás. Nunca lo tapa el formulario.</p></div></div>
+    <div class="pz-panel">
+      <div class="card" id="pz-head"></div>
+      <form id="pz-form" onsubmit="return false"></form>
+      <div id="pz-res" aria-live="polite"></div>
+      <div class="card mt" id="pz-prog"><h2>Tu progreso por habilidad</h2><div id="pz-skills">${Object.entries(S.skills).map(([k, v]) => `<div class="skill"><span>${k[0].toUpperCase() + k.slice(1)}</span><span class="mono small">${v} %</span>${bar(v, 'mint')}</div>`).join('')}</div>
+        <p class="small dim mt mb0">Racha: ${S.streak.count} día${S.streak.count === 1 ? '' : 's'} · ${S.practice.ok} correctos de ${S.practice.done} casos intentados. Dificultad: sube con 3 aciertos seguidos y baja con 2 fallos.</p></div>
+    </div>
+  </div>`;
+
+  const form = $('#pz-form', main), resBox = $('#pz-res', main);
+  let modo = 'aprender', caso = null, model = null, timerId = null, tFin = 0, resuelto = false;
+
+  function elegirCaso() {
+    const fallados = CASOS.filter((c) => (S.heat['caso:' + c.id] || {}).fail > 0);
+    let pool = CASOS.filter((c) => c.nivel <= Math.max(1, S.diff + 1));
+    if (fallados.length && Math.random() < 0.5) return pick(fallados.filter((c) => c !== caso)) || pick(fallados);
+    if (!pool.length) pool = CASOS;
+    let c; do { c = pick(pool); } while (c === caso && CASOS.length > 1);
+    return c;
+  }
+
+  function nuevoCaso() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    caso = elegirCaso(); resuelto = false;
+    resBox.innerHTML = '';
+    $('#pz-caso-n', main).textContent = 'Caso ' + (CASOS.indexOf(caso) + 1) + ' de ' + CASOS.length + ' · ' + NIVEL_TXT[caso.nivel];
+    const jseed = (S.heat['caso:' + caso.id] || {}).fail ? Math.floor(Math.random() * 9999) : 0;
+    model = ECG.synth(Object.assign({}, caso.cfg, { seed: (caso.cfg.seed || 1) + jseed }), 10);
+    renderTrace();
+    renderForm();
+  }
+
+  function renderTrace() {
+    const host = $('#pz-paper', main);
+    host.innerHTML = '';
+    const paper = new Paper(host, { mode: 'leads12', duration: 10 });
+    host.insertBefore(paper.toolbar(), host.firstChild);
+    paper.setModel(model);
+    window.__pzPaper = paper;
+  }
+
+  function renderForm() {
+    const b0 = model.beats.find((b) => b.pr != null) || model.beats[0] || {};
+    const paredInfo = caso.pared ? INFARTO.paredes.find((w) => w.id === caso.pared) : null;
+    const cicloQ = caso.ciclo != null ? CICLO_Q[caso.ciclo] : null;
+    const yugQ = caso.yug != null ? YUG_Q[caso.yug] : null;
+    $('#pz-head', main).innerHTML = `<div class="kicker">Caso ${caso.id}</div><h2 style="margin-bottom:4px">${modo === 'examen' ? 'Examen: 8 minutos' : modo === 'aprender' ? 'Aprender: con pistas campo por campo' : 'Practicar: sin pistas'}</h2><p class="muted small mb0">Responde en orden. En el modo examen te quedan <span class="timer" id="pz-timer">8:00</span>.</p>`;
+    form.innerHTML = `
+      <fieldset class="fld"><legend>1 · Ritmo</legend><div class="chipsel" data-f="ritmo" role="group">${RITMO_OPTS.map(([v, t]) => `<button type="button" data-v="${v}">${t}</button>`).join('')}</div>${modo === 'aprender' ? '<p class="small muted mt mb0">Pista: busca ondas P y su relación con los QRS.</p>' : ''}</fieldset>
+      <fieldset class="fld"><legend>2 · Frecuencia (lpm)</legend><div class="row"><input type="number" inputmode="numeric" id="f-frec" placeholder="p. ej. 75" aria-label="Frecuencia en lpm"><label class="small"><input type="checkbox" id="f-frec-nm"> No medible</label></div><p class="small muted mt mb0">Tolerancia ±5 lpm. En un ritmo irregular usa la regla de 6 segundos × 10.</p></fieldset>
+      <fieldset class="fld"><legend>3 · Eje (grados)</legend><div class="row"><input type="number" inputmode="numeric" id="f-eje" placeholder="p. ej. 40 o −45" aria-label="Eje en grados"><label class="small"><input type="checkbox" id="f-eje-nm"> No medible</label></div><p class="small muted mt mb0">Tolerancia ±15°. DI y aVF deciden el cuadrante; la isodifásica te da el ángulo.</p></fieldset>
+      <fieldset class="fld"><legend>4 · Intervalos (en segundos)</legend><div class="row" style="gap:10px;flex-wrap:wrap">
+        <label class="small">PR <input type="number" step="0.01" id="f-pr" placeholder="0,16" style="width:90px"></label>
+        <label class="small">QRS <input type="number" step="0.01" id="f-qrs" placeholder="0,09" style="width:90px"></label>
+        <label class="small">QT <input type="number" step="0.01" id="f-qt" placeholder="0,38" style="width:90px"></label></div>
+        <p class="small muted mt mb0">Si no se puede medir (no hay P, no hay QRS), deja la casilla vacía: contaré como «no medible».</p></fieldset>
+      <fieldset class="fld"><legend>5 · Diagnóstico principal</legend><input type="text" id="f-dx" placeholder="Escribe el diagnóstico (acepto abreviaturas y sinónimos)" aria-label="Diagnóstico principal">${modo === 'aprender' ? '<p class="small muted mt mb0">Pista: piensa primero el ritmo, después las medidas y al final el territorio.</p>' : ''}</fieldset>
+      ${caso.pared ? `<fieldset class="fld"><legend>6 · Infarto o isquemia</legend>
+        <div class="row" style="gap:10px;flex-wrap:wrap;margin-bottom:8px"><label class="small">Cara <select id="f-cara"><option value="">—</option>${INFARTO.paredes.map((w) => `<option value="${w.id}">${w.nombre}</option>`).join('')}</select></label>
+        <label class="small">Arteria <input type="text" id="f-art" placeholder="p. ej. coronaria derecha" style="max-width:280px"></label></div>
+        <span class="fl">Profundidad</span><div class="chipsel" data-f="prof" role="group">${PROF_OPS.map(([v, t]) => `<button type="button" data-v="${v}" title="${t}">${t.split(' (')[0]}</button>`).join('')}</div>
+        <p class="small muted mt mb0">«Mitral» se entiende como transmural. El ST elevado indica transmural; el descenso sostenido, subendocárdica.</p></fieldset>` : '<p class="small dim" style="margin:4px 0 12px">6 · Infarto o isquemia: <b>no aplica</b> a este caso (no se espera lesión territorial).</p>'}
+      ${cicloQ ? `<fieldset class="fld"><legend>7 · Relación con el ciclo cardíaco</legend><p class="small mb">${esc(cicloQ.q)}</p><div class="chipsel" data-f="ciclo" role="group">${SCHEMA.cicloFases.map((f, i) => `<button type="button" data-v="${i}">${f}</button>`).join('')}</div><p class="small muted mt mb0">Deberás defender el «por qué» en la corrección.</p></fieldset>` : '<p class="small dim" style="margin:4px 0 12px">7 · Ciclo cardíaco: <b>no aplica</b> a este caso.</p>'}
+      ${yugQ ? `<fieldset class="fld"><legend>8 · Pulso venoso yugular</legend><p class="small mb">${esc(yugQ.q)}</p><div class="chipsel" data-f="yug" role="group">${yugQ.ops.map((o, i) => `<button type="button" data-v="${i}">${o}</button>`).join('')}</div><div class="mt">${SCHEMA.yugular({ modo: yugQ.modo, compacto: true })}</div></fieldset>` : '<p class="small dim" style="margin:4px 0 12px">8 · Pulso venoso yugular: <b>no aplica</b> a este caso.</p>'}
+      <div class="row"><button class="btn btn-primary" id="f-corregir">${icon('check')}Corregir campo por campo</button><button class="btn btn-ghost" id="f-otro">${icon('refresh')}Otro caso</button></div>`;
+    bindChips();
+    $('#f-corregir', form).addEventListener('click', corregir);
+    $('#f-otro', form).addEventListener('click', nuevoCaso);
+    if (modo === 'examen') {
+      tFin = Date.now() + 8 * 60000;
+      timerId = setInterval(() => {
+        const left = Math.max(0, tFin - Date.now());
+        const t = $('#pz-timer', main);
+        if (t) { t.textContent = Math.floor(left / 60000) + ':' + String(Math.floor((left % 60000) / 1000)).padStart(2, '0'); t.classList.toggle('low', left < 60000); }
+        if (left <= 0) { clearInterval(timerId); timerId = null; corregir(); }
+      }, 500);
+    }
+  }
+
+  function bindChips() {
+    form.querySelectorAll('.chipsel').forEach((box) => box.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-v]'); if (!b) return;
+      box.querySelectorAll('[data-v]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+  }
+  const chipVal = (name) => form.querySelector(`[data-f="${name}"] [aria-pressed="true"]`)?.dataset.v || null;
+
+  function corregir() {
+    if (resuelto) return;
+    resuelto = true;
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    const b0 = model.beats[0] || {}, pr = model.beats.find((x) => x.pr != null);
+    const verd = [];
+    const medir = (name) => { const v = form.querySelector('#f-' + name).value.trim(); return v === '' ? null : Number(v.replace(',', '.')); };
+
+    /* 1 ritmo */
+    const rExp = RITMO_OF[caso.dx] || 'sinusal';
+    const rUser = chipVal('ritmo');
+    verd.push(verdict('Ritmo', rUser === rExp, rUser == null, `${RITMO_OPTS.find(([v]) => v === rExp)?.[1]}`, rUser ? RITMO_OPTS.find(([v]) => v === rUser)?.[1] : '—', 'Mira la P: si hay una antes de cada QRS con PR fijo, es sinusal; si no hay P organizada, busca el origen.'));
+    logSkill('ritmo', rUser === rExp ? 1 : 0);
+
+    /* 2 frecuencia */
+    const noMed = ['fv', 'asistolia'].includes(caso.dx);
+    const frecNm = $('#f-frec-nm', form).checked, frecU = medir('frec');
+    const conLatidos = model.beats.length > 0;
+    const fcReal = conLatidos ? Math.round(60 / ECG.meanRR(model)) : null;
+    let fOk = false, fParcial = false, fExp = noMed ? 'No medible' : fcReal + ' lpm';
+    if (noMed) fOk = frecNm;
+    else if (caso.dx === 'fa' && frecNm) fOk = true;
+    else if (frecU != null && fcReal != null) { const d = Math.abs(frecU - fcReal); fOk = d <= 5; fParcial = !fOk && d <= 12; }
+    verd.push(verdict('Frecuencia', fOk, fParcial, fExp + (noMed || caso.dx === 'fa' ? '' : ' (1500 ÷ cuadraditos del R-R o 300 ÷ cuadrados grandes)'), frecNm ? 'No medible' : frecU != null ? frecU + ' lpm' : '—', caso.dx === 'fa' ? 'En la fibrilación auricular se reporta la respuesta ventricular media: cuenta los QRS de 6 segundos y multiplica por 10.' : noMed ? 'Sin QRS organizados la frecuencia no se mide: decláralo no medible.' : 'Con el compás mide un R-R y divide 1500 entre sus cuadraditos.'));
+    logSkill('frecuencia', fOk ? 1 : 0);
+
+    /* 3 eje */
+    const ejeNm = $('#f-eje-nm', form).checked, ejeU = medir('eje');
+    const ejMed = conLatidos ? ECG.axis4(model, model.beats[0]).angle : null;
+    const ejeExp = ejMed == null ? 'No medible' : Math.round(ejMed) + '°';
+    let eOk = false, eParcial = false;
+    if (ejMed == null) eOk = ejeNm;
+    else if (ejeU != null) { const d = Math.abs(((ejeU - ejMed + 540) % 360) - 180); eOk = d <= 15; eParcial = !eOk && (ECG.axisZone(ejeU) === ECG.axisZone(ejMed)); }
+    verd.push(verdict('Eje', eOk, eParcial, ejeExp + (ejMed != null ? ` (${ejeZoneTxt(ejMed).nombre.toLowerCase()})` : ''), ejeNm ? 'No medible' : ejeU != null ? ejeU + '°' : '—', ejMed == null ? 'Sin QRS no hay eje que medir.' : 'Cuadrante con DI y aVF; el ángulo exacto sale de la derivación isodifásica.'));
+    logSkill('eje', eOk ? 1 : 0);
+
+    /* 4 intervalos */
+    const iv = ['PR', 'QRS', 'QT'].map((k) => {
+      const u = medir(k.toLowerCase());
+      const exp = k === 'PR' ? (pr ? pr.pr : null) : k === 'QRS' ? (b0.w || null) : (b0.qt || null);
+      const tol = k === 'PR' ? 0.04 : k === 'QRS' ? 0.03 : 0.05;
+      const cls = k === 'PR' ? ECG.clsPR : k === 'QRS' ? ECG.clsQRS : ECG.clsQT;
+      let est = null;
+      if (exp != null && u != null) { const d = Math.abs(u - exp); est = d <= tol ? 'ok' : d <= tol * 2 ? 'parcial' : 'mal'; }
+      else if (exp == null && u == null) est = 'ok';
+      else if (exp == null && u != null) est = 'parcial';
+      else est = u == null ? 'mal' : 'mal';
+      logSkill('intervalos', est === 'ok' ? 1 : 0);
+      return verdict(k, est === 'ok', est === 'parcial', exp != null ? fmt(exp, 2) + ' s — ' + cls(exp) : 'No medible', u != null ? fmt(u, 2) + ' s' : 'No medible', k === 'PR' ? 'Del inicio de la P al inicio del QRS (normal 0,12 a 0,20 s).' : k === 'QRS' ? 'Del primer movimiento al punto J (menor de 0,12 s).' : 'Del inicio del QRS al final de la T; corrígelo con Bazett.');
+    });
+    verd.push(...iv);
+
+    /* 5 diagnóstico */
+    const dxU = normTxt($('#f-dx', form).value);
+    const aliases = DX_ALIASES[caso.dx] || [caso.dx];
+    const dOk = dxU && aliases.some((a) => dxU === normTxt(a) || dxU.includes(normTxt(a)) || normTxt(a).includes(dxU));
+    verd.push(verdict('Diagnóstico', dOk, false, caso.label, $('#f-dx', form).value || '—', caso.dif ? `No confundir con «${caso.dif.dx}»: ${caso.dif.porque}` : ''));
+    if (dOk) { bump('dxOk'); addXP(8); } else notebookAdd({ id: 'caso:' + caso.id, kind: 'practica', q: 'Diagnostica el caso ' + caso.id, a: caso.label, why: caso.dif ? caso.dif.porque : '', module: caso.mod });
+    logHeat('caso:' + caso.id, dOk);
+    adapt(dOk);
+    S.practice.done++; if (dOk) S.practice.ok++; save();
+
+    /* 6 infarto */
+    if (caso.pared) {
+      const w = INFARTO.paredes.find((x) => x.id === caso.pared);
+      const caraU = $('#f-cara', form).value, artU = normTxt($('#f-art', form).value), profU = chipVal('prof');
+      const cOk = caraU === caso.pared, aOk = artU && (ART_TEST[caso.pared] || /./).test(artU), pOk = profU === caso.prof;
+      verd.push(verdict('Cara del infarto', cOk, false, w.nombre, caraU ? INFARTO.paredes.find((x) => x.id === caraU)?.nombre || '—' : '—', w.pista));
+      verd.push(verdict('Arteria', aOk, false, w.arteria, $('#f-art', form).value || '—', INFARTO.dominancia.split('.')[0] + '.'));
+      verd.push(verdict('Profundidad', pOk, false, caso.prof, profU || '—', 'El ST elevado indica lesión transmural; el descenso sostenido del ST, subendocárdica.'));
+      logSkill('infarto', cOk && pOk ? 1 : 0);
+      logHeat('mapa:' + caso.pared, cOk);
+    }
+
+    /* 7 ciclo */
+    if (caso.ciclo != null) {
+      const q = CICLO_Q[caso.ciclo], u = chipVal('ciclo');
+      verd.push(verdict('Ciclo cardíaco', u === String(q.a), false, SCHEMA.cicloFases[q.a], u != null ? SCHEMA.cicloFases[Number(u)] : '—', q.porq));
+      logSkill('ciclo', u === String(q.a) ? 1 : 0);
+    }
+
+    /* 8 yugular */
+    if (caso.yug != null) {
+      const q = YUG_Q[caso.yug], u = chipVal('yug');
+      const yOk = u === '0';
+      verd.push(verdict('Pulso yugular', yOk, false, q.ops[q.a], u != null ? q.ops[Number(u)] : '—', q.porq));
+      logSkill('pulso', yOk ? 1 : 0);
+    }
+
+    /* puntaje */
+    const pesos = verd.map((v) => v.w);
+    const gan = verd.reduce((a, v, i) => a + (v.est === 'ok' ? v.w : v.est === 'parcial' ? v.w / 2 : 0), 0);
+    const tot = pesos.reduce((a, b) => a + b, 0), pc = Math.round((gan / tot) * 100);
+    const frames = [];
+    if (pr) frames.push({ key: 'PR', label: 'PR ' + fmt(pr.pr, 2) + ' s' });
+    if (conLatidos) frames.push({ key: 'QRS', label: 'QRS ' + fmt(b0.w, 2) + ' s' }, { key: 'QT', label: 'QT ' + fmt(b0.qt, 2) + ' s' }, { key: 'RR', label: 'R-R ' + fmt(60 / fcReal, 2) + ' s → ' + fcReal + ' lpm' });
+    if (window.__pzPaper) window.__pzPaper.mark(frames.map((f) => Object.assign({ lead: '*', beat: 0 }, f)));
+    resBox.innerHTML = `<div class="card mt"><h2>Corrección: ${pc} de 100</h2>
+      ${verd.map((v) => `<div class="verdict ${v.est}"><div class="vlabel">${v.est === 'ok' ? icon('check') : v.est === 'parcial' ? '≈' : icon('alert')}</div><div><b>${esc(v.name)}</b> <span class="vs">tú: ${esc(v.user)} · correcto: ${esc(v.exp)}</span>${v.why ? `<p class="small muted mb0">${v.why}</p>` : ''}</div><span class="small dim">${v.est === 'ok' ? '+' + v.w : v.est === 'parcial' ? '+' + fmt(v.w / 2, 1) : '+0'}</span></div>`).join('')}
+      ${solucionGuiada()}
+      <h3>Lo que debes recordar</h3><ul class="stack" style="gap:6px">${caso.recordar.map((r) => `<li class="small">${esc(r)}</li>`).join('')}</ul>
+      <div class="row mt"><a class="btn btn-soft btn-sm" href="#/modulo/${caso.mod}">${icon('book')}Repasa el módulo ${caso.mod}</a><button class="btn btn-primary btn-sm" id="pz-next">${icon('right')}Siguiente caso</button></div></div>`;
+    $('#pz-next', resBox).addEventListener('click', nuevoCaso);
+    $('#pz-diff', main).textContent = NIVEL_TXT[Math.min(3, S.diff)];
+    $('#pz-skills', main).innerHTML = Object.entries(S.skills).map(([k, v]) => `<div class="skill"><span>${k[0].toUpperCase() + k.slice(1)}</span><span class="mono small">${v} %</span>${bar(v, 'mint')}</div>`).join('');
+    const fresh = checkMedals(); if (fresh.length) toast('Medalla: ' + fresh[0].name);
+    resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function verdict(name, ok, parcial, exp, user, why) { return { name, est: ok ? 'ok' : parcial ? 'parcial' : 'mal', exp, user, why, w: { Ritmo: 1, Frecuencia: 1, Eje: 1, PR: 1, QRS: 1, QT: 1, Diagnóstico: 2, 'Cara del infarto': 1, Arteria: 1, Profundidad: 1, 'Ciclo cardíaco': 1, 'Pulso yugular': 1 }[name] || 1 }; }
+  function solucionGuiada() {
+    const b0 = model.beats[0], pr = model.beats.find((x) => x.pr != null);
+    const rr = ECG.meanRR(model), fc = Math.round(60 / rr), cuad = rr / 0.04;
+    const ej = ECG.axis4(model, b0);
+    return solutionBox([
+      `Ritmo: ${RITMO_OPTS.find(([v]) => v === (RITMO_OF[caso.dx] || 'sinusal'))?.[1]}.`,
+      `Frecuencia: mide un R-R de ${fmt(rr, 2)} s = ${fmt(cuad, 1)} cuadraditos → 1500 ÷ ${fmt(cuad, 0)} ≈ ${fc} lpm.`,
+      `Eje: ${ECG.axisZone(ej.angle)} (${Math.round(ej.angle)}°). DI ${polaridad(ej.angle, 0)} y aVF ${polaridad(ej.angle, 90)}; la derivación más isodifásica es ${EJE6.map(([l]) => l).find((l) => Math.abs(ej.net[l]) < 0.15) || '—'}.`,
+      `Intervalos: PR ${pr ? fmt(pr.pr, 2) + ' s' : 'no medible'} · QRS ${fmt(b0.w, 2)} s · QT ${fmt(b0.qt, 2)} s (QTc con Bazett: ${fmt(ECG.qtc(b0.qt, rr), 2)} s).`,
+      `Diagnóstico: <b>${esc(caso.label)}</b>.${caso.dif ? ` No es «${esc(caso.dif.dx)}» porque ${esc(caso.dif.porque)}` : ''}`,
+    ], 'Solución guiada sobre el trazo (marcado en la tira)');
+  }
+
+  $('#pz-modos', main).addEventListener('click', (e) => {
+    const b = e.target.closest('[data-m]'); if (!b) return;
+    modo = b.dataset.m;
+    $$('#pz-modos [data-m]', main).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    nuevoCaso();
+  });
+  $('#pz-reset', main).addEventListener('click', () => {
+    S.practice = { done: 0, ok: 0, best: 0 }; S.diff = 1; S.skills = { ritmo: 0, frecuencia: 0, eje: 0, intervalos: 0, infarto: 0, ciclo: 0, pulso: 0 }; save();
+    toast('Progreso de la zona práctica reiniciado', 'info'); render();
+  });
+  nuevoCaso();
+  cleanup = () => { if (timerId) clearInterval(timerId); };
+});
+
+/* ============ DEXTRONAUTA · práctica guiada: problemas numéricos, rutina de lectura y casos clínicos ============ */
+route('/ejercicios', (main) => {
+  TITLES['/ejercicios'] = 'Práctica y diagnóstico';
+  main.innerHTML = `
+  <div class="kicker">Herramienta · números, rutina y casos</div>
+  <h1>Práctica y diagnóstico</h1>
+  <p class="muted">Tres entrenamientos: problemas numéricos paso a paso (frecuencia, intervalos, eje y QTc), la rutina de lectura de seis pasos corregida campo por campo, y casos clínicos breves con opción múltiple.</p>
+  <div class="tabs no-print" role="tablist" id="ej-tabs">
+    ${[['num', 'Problemas numéricos', 'ruler'], ['rutina', 'Rutina de 6 pasos', 'check'], ['clinicos', 'Casos clínicos', 'stetho']].map(([id, t, ic], i) => `<button role="tab" aria-selected="${i === 0}" data-t="${id}">${icon(ic, 'sm')}${t}</button>`).join('')}
+  </div>
+  <div id="ej-pane"></div>`;
+
+  const pane = $('#ej-pane', main);
+  $('#ej-tabs', main).addEventListener('click', (e) => {
+    const b = e.target.closest('[data-t]'); if (!b) return;
+    $$('#ej-tabs [data-t]', main).forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    ({ num: paneNum, rutina: paneRutina, clinicos: paneClinicos })[b.dataset.t](pane);
+  });
+  paneNum(pane);
+
+  /* ---------- problemas numéricos ---------- */
+  function paneNum(host) {
+    let cur = null;
+    host.innerHTML = `<section class="card"><div class="pz-top"><div><h2>Problemas numéricos</h2><p class="small muted mb0">Aleatorizados: cada tirada cambia las cifras. La solución se abre desplegable y el error común va aparte.</p></div>
+      <label class="small">Tema <select id="nm-tipo"><option value="">Todos</option>${EJERCICIOS.map((g) => `<option value="${g.id}">${g.titulo}</option>`).join('')}</select></label></div>
+      <div id="nm-box"></div></section>`;
+    const box = $('#nm-box', host);
+    let gen = null;
+    function nuevo() {
+      const tipo = $('#nm-tipo', host).value;
+      gen = tipo ? EJERCICIOS.find((x) => x.id === tipo) : pick(EJERCICIOS);
+      cur = gen.gen(Math.random);
+      box.innerHTML = `<div class="kicker">${esc(gen.titulo)} · tolerancia ±${fmt(gen.tol != null ? gen.tol : 0.01, 2)} ${esc(gen.unidad || '')}</div>
+        <p class="mt">${cur.enunciado}</p>
+        <div class="row"><input type="text" inputmode="decimal" id="nm-res" placeholder="Tu respuesta en ${esc(gen.unidad || 'unidades')}" aria-label="Respuesta"><button class="btn btn-primary" id="nm-check">${icon('check')}Comprobar</button><button class="btn btn-ghost" id="nm-otro">${icon('refresh')}Otro problema</button></div>
+        <div id="nm-ayuda"></div><div id="nm-fb" aria-live="polite"></div>`;
+      $('#nm-otro', box).addEventListener('click', nuevo);
+      $('#nm-check', box).addEventListener('click', comprobar);
+      $('#nm-res', box).addEventListener('keydown', (e) => { if (e.key === 'Enter') comprobar(); });
+      $('#nm-ayuda', box).appendChild(hintBox(cur.pistas));
+      $('#nm-res', box).focus();
+    }
+    function comprobar() {
+      const u = String($('#nm-res', box).value).trim().replace(',', '.');
+      const un = Number(u);
+      const ans = typeof cur.respuesta === 'number' ? cur.respuesta : Number(String(cur.respuesta).replace(',', '.'));
+      const ok = u !== '' && isFinite(un) && isFinite(ans) && Math.abs(un - ans) <= (gen.tol != null ? gen.tol : 0.01);
+      $('#nm-fb', box).innerHTML = `<div class="verdict ${ok ? 'ok' : 'mal'}"><div class="vlabel">${ok ? icon('check') : icon('alert')}</div><div><b>${ok ? 'Correcto' : 'Todavía no'}</b> <span class="vs">correcto: ${typeof cur.respuesta === 'number' ? fmt(cur.respuesta, Math.abs(cur.respuesta) < 1 ? 3 : 2) : esc(cur.respuesta)} ${esc(gen.unidad || '')}</span>${!ok && u !== '' ? `<p class="small muted mb0">Error común: ${esc(cur.error)}</p>` : ''}</div><span class="small dim">${ok ? '+3 XP' : '+0'}</span></div>`;
+      if (!box.querySelector('details.callout')) box.appendChild(solutionBox(cur.pasos, 'Solución paso a paso'));
+      const sol = box.querySelector('details.callout');
+      if (!ok && sol) sol.open = true;
+      logHeat('ej:' + gen.id, ok);
+      if (ok) { bump('ejOk'); addXP(3); }
+      $('#nm-check', box).disabled = true;
+    }
+    nuevo();
+  }
+
+  /* ---------- rutina de 6 pasos ---------- */
+  function paneRutina(host) {
+    const cfg = { rate: 75, axis: 40, seed: 1 };
+    const model = ECG.synth(cfg, 8);
+    const b0 = model.beats[0], pr = model.beats.find((x) => x.pr != null);
+    const fc = Math.round(60 / ECG.meanRR(model)), ej = Math.round(ECG.axis4(model, b0).angle);
+    const pasos = [
+      { t: 'Paso 1 · ¿El ritmo es sinusal?', exp: 'Sí, sinusal', tipo: 'chips', ops: ['Sí, sinusal', 'No sinusal'], why: 'Hay una P antes de cada QRS con PR fijo: ritmo sinusal.' },
+      { t: 'Paso 2 · Frecuencia', exp: String(fc), tipo: 'num', unidad: 'lpm', tol: 5, why: `1500 ÷ cuadraditos del R-R (o 300 ÷ cuadrados grandes): aquí sale ${fc} lpm.` },
+      { t: 'Paso 3 · Eje', exp: String(ej), tipo: 'num', unidad: 'grados', tol: 15, why: `DI y aVF positivos → cuadrante inferior derecho; DII la más positiva → cerca de +${ej}°.` },
+      { t: 'Paso 4 · Intervalos PR, QRS y QT', exp: `PR ${fmt(pr.pr, 2)} · QRS ${fmt(b0.w, 2)} · QT ${fmt(b0.qt, 2)} s`, tipo: 'texto', why: 'Todos dentro de lo normal: PR 0,12–0,20 s, QRS < 0,12 s, QTc < 0,46 s.' },
+      { t: 'Paso 5 · ST, T y territorios', exp: 'ST isoeléctrico, sin alteraciones', tipo: 'texto', why: 'El ST está isoeléctrico y las T positivas: no hay lesión territorial.' },
+      { t: 'Paso 6 · Diagnóstico integrado', exp: 'Ritmo sinusal normal', tipo: 'texto', why: 'Ritmo sinusal a buena frecuencia, medidas normales y sin alteraciones del ST: EKG dentro de límites normales.' },
+    ];
+    host.innerHTML = `<section class="card"><h2>Rutina de lectura en 6 pasos</h2>
+      <p class="small muted">La misma que usarás en el examen. Respóndela sobre el trazo de abajo y comprueba cada paso por separado.</p>
+      <div class="pz" style="grid-template-columns:1fr"><div><div id="rt-paper"></div><div id="rt-fb"></div></div>
+      ${pasos.map((p, i) => `<fieldset class="fld"><legend>${esc(p.t)}</legend>
+        ${p.tipo === 'chips' ? `<div class="chipsel" data-f="p${i}">${p.ops.map((o) => `<button type="button" data-v="${o}">${o}</button>`).join('')}</div>` : ''}
+        ${p.tipo === 'num' ? `<div class="row"><input type="text" inputmode="numeric" id="p${i}" placeholder="En ${p.unidad}"></div>` : ''}
+        ${p.tipo === 'texto' ? `<input type="text" id="p${i}" placeholder="Escribe tu lectura">` : ''}
+        <p class="small muted mt mb0" data-why="p${i}" hidden>${esc(p.why)}</p></fieldset>`).join('')}
+      <div class="row"><button class="btn btn-primary" id="rt-check">${icon('check')}Comprobar la rutina</button><button class="btn btn-ghost" id="rt-otro">${icon('refresh')}Otro trazo</button></div>
+      </div></section>`;
+    const hostP = $('#rt-paper', host);
+    let paper = new Paper(hostP, { mode: 'leads12', duration: 10 });
+    hostP.insertBefore(paper.toolbar(), hostP.firstChild);
+    paper.setModel(model);
+    host.querySelectorAll('.chipsel').forEach((bx) => bx.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-v]'); if (!btn) return;
+      bx.querySelectorAll('[data-v]').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+    }));
+    $('#rt-check', host).addEventListener('click', () => {
+      let gan = 0;
+      const filas = pasos.map((p, i) => {
+        let est = 'mal', tuyo = '—';
+        if (p.tipo === 'chips') {
+          const v = host.querySelector(`[data-f="p${i}"] [aria-pressed="true"]`)?.dataset.v;
+          tuyo = v || '—'; est = v === p.exp ? 'ok' : 'mal';
+        } else if (p.tipo === 'num') {
+          const u = Number(String($('#p' + i, host).value).replace(',', '.'));
+          tuyo = $('#p' + i, host).value || '—';
+          if (isFinite(u)) { const d = Math.abs(u - Number(p.exp)); est = d <= p.tol ? 'ok' : d <= p.tol * 2.5 ? 'parcial' : 'mal'; }
+        } else {
+          tuyo = $('#p' + i, host).value || '—';
+          const n = normTxt(tuyo), e = normTxt(p.exp);
+          est = n && (n.includes(e.slice(0, 14)) || e.includes(n.slice(0, 14))) ? 'ok' : n ? 'parcial' : 'mal';
+        }
+        if (est === 'ok') gan++;
+        host.querySelector(`[data-why="p${i}"]`).hidden = false;
+        return `<div class="verdict ${est}"><div class="vlabel">${est === 'ok' ? icon('check') : est === 'parcial' ? '≈' : icon('alert')}</div><div><b>${esc(p.t)}</b> <span class="vs">tú: ${esc(tuyo)} · referencia: ${esc(p.exp)}</span><p class="small muted mb0">${esc(p.why)}</p></div><span class="small dim"></span></div>`;
+      }).join('');
+      $('#rt-fb', host).innerHTML = `<div class="card mt"><h3>Rutina corregida: ${gan} de 6</h3>${filas}</div>`;
+      addXP(gan * 4);
+      logHeat('rutina', gan >= 5);
+    });
+    $('#rt-otro', host).addEventListener('click', () => { paper.setModel(ECG.synth({ rate: Math.round(rnd(58, 95)), axis: Math.round(rnd(-25, 55)), seed: Math.floor(Math.random() * 9999) }, 8)); $('#rt-fb', host).innerHTML = ''; });
+  }
+
+  /* ---------- casos clínicos ---------- */
+  function paneClinicos(host) {
+    host.innerHTML = CLINICOS.map((c) => `<section class="card mt"><div class="pz-top"><h2>${esc(c.titulo)}</h2><span class="chip">Módulo ${c.mod}</span></div>
+      <p>${esc(c.texto)}</p>
+      <div class="mini">${miniStrip(c.cfg, { lead: c.lead, dur: 3.2, alt: 'Trazo del caso: ' + c.titulo })}</div>
+      <div class="cl-q" data-c="${c.id}"></div></section>`).join('');
+    CLINICOS.forEach((c) => renderMCQ(host.querySelector(`[data-c="${c.id}"]`), c.preguntas, { module: c.mod }));
+  }
+});
+
+/* ============ DEXTRONAUTA · memorización (Leitner), trucos y hojas de referencia ============ */
+const LEIT_INT = [1, 3, 7, 14, 30];
+
+/** mazo de tarjetas con repaso espaciado Leitner (cajas de 1, 3, 7, 14 y 30 días) */
+function flashDeck(host, cards, deckId) {
+  if (!cards || !cards.length) { host.innerHTML = '<p class="muted">Este mazo todavía no tiene tarjetas.</p>'; return; }
+  let st = S.cards[deckId] || (S.cards[deckId] = {});
+  let cur = null, revelada = false;
+  host.innerHTML = `
+    <div class="deck" role="group" aria-label="Herramientas del mazo"><button class="btn btn-soft btn-sm" data-d="solo-vencidas" aria-pressed="true">Solo vencidas</button><button class="btn btn-soft btn-sm" data-d="todas">Todas</button><button class="btn btn-ghost btn-sm" data-d="reset">${icon('refresh')}Reiniciar el mazo</button></div>
+    <div class="leit mt" aria-live="polite"></div>
+    <div class="flash card mt"><div class="front"><span class="kicker">Frente</span><div class="q"></div></div><div class="back" hidden><span class="kicker">Reverso</span><div class="a"></div></div><div class="row mt" id="fl-actions"></div></div>`;
+  const leit = host.querySelector('.leit'), front = host.querySelector('.front'), back = host.querySelector('.back');
+  let soloVencidas = true;
+  function vencidas() {
+    const t = today();
+    return cards.map((c, i) => ({ c, i, e: st[i] })).filter((x) => !soloVencidas || !x.e || x.e.d <= t);
+  }
+  function renderLeit() {
+    const t = today();
+    const porCaja = [0, 1, 2, 3, 4, 5].map((b) => cards.filter((c, i) => (st[i] ? st[i].b : 0) === b).length);
+    const venc = vencidas().length;
+    leit.innerHTML = `<div><b>${venc}</b><span>por repasar hoy</span></div>` + porCaja.map((n, b) => `<div><b>${n}</b><span>caja ${b} · ${b === 0 ? 'nueva o fallada' : 'cada ' + LEIT_INT[b - 1] + ' días'}</span></div>`).join('');
+  }
+  function siguiente() {
+    const disp = vencidas();
+    if (!disp.length) {
+      front.querySelector('.q').innerHTML = 'Mazo al día. ' + (soloVencidas ? 'Vuelve mañana o cambia a «Todas» para repasar por adelantado.' : 'Repasa de nuevo cuando quieras.');
+      back.hidden = true; host.querySelector('#fl-actions').innerHTML = '';
+      renderLeit(); return;
+    }
+    cur = disp[0]; revelada = false;
+    front.querySelector('.q').textContent = cur.c.f;
+    back.querySelector('.a').textContent = cur.c.b;
+    back.hidden = true;
+    const acts = host.querySelector('#fl-actions');
+    acts.innerHTML = `<button class="btn btn-primary" data-d="ver">${icon('eye')}Mostrar la respuesta</button>`;
+    acts.querySelector('[data-d=ver]').addEventListener('click', () => {
+      if (revelada) return;
+      revelada = true;
+      back.hidden = false;
+      acts.innerHTML = `<button class="btn btn-ghost" data-d="mal">${icon('alert')}De nuevo</button><button class="btn btn-primary" data-d="bien">${icon('check')}La sé</button>`;
+      acts.querySelector('[data-d=mal]').addEventListener('click', () => califica(0));
+      acts.querySelector('[data-d=bien]').addEventListener('click', () => califica(1));
+    });
+    renderLeit();
+  }
+  function califica(bien) {
+    const e = st[cur.i] || { b: 0, d: today() };
+    if (bien) e.b = Math.min(5, (e.b || 0) + 1);
+    else e.b = 0;
+    e.d = addDays(today(), e.b === 0 ? 1 : LEIT_INT[e.b - 1]);
+    st[cur.i] = e; save();
+    addXP(bien ? 2 : 1);
+    toast(bien ? 'A la caja ' + e.b + ' (repaso en ' + (e.b === 0 ? 1 : LEIT_INT[e.b - 1]) + ' días)' : 'Vuelve a la caja 0: mañana repites', 'info');
+    siguiente();
+  }
+  host.querySelector('.deck').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-d]'); if (!b) return;
+    if (b.dataset.d === 'reset') { delete S.cards[deckId]; save(); st = S.cards[deckId] || (S.cards[deckId] = {}); siguiente(); return; }
+    if (b.dataset.d === 'solo-vencidas' || b.dataset.d === 'todas') {
+      soloVencidas = b.dataset.d === 'solo-vencidas';
+      host.querySelectorAll('[data-d=solo-vencidas],[data-d=todas]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      siguiente();
+    }
+  });
+  siguiente();
+}
+
+/** hoja de repaso imprimible de un módulo */
+function renderSheet(mod) {
+  const sh = mod.sheet;
+  if (!sh) return '';
+  return `<div class="sheet"><h2>${esc(sh.title)}</h2>
+    <table><thead><tr><th>Lo esencial</th><th>Cifras y detalles</th></tr></thead><tbody>
+    ${sh.rows.map(([t, d]) => `<tr><td>${t}</td><td>${d}</td></tr>`).join('')}</tbody></table>
+    ${(sh.tricks || []).length ? `<div class="stru"><b>Trucos</b><ul>${sh.tricks.map((t) => `<li>${t}</li>`).join('')}</ul></div>` : ''}</div>`;
+}
+
+route('/memorizacion', (main) => {
+  TITLES['/memorizacion'] = 'Memorización';
+  const total = MODULES.reduce((a, m) => a + (m.cards || []).length, 0);
+  const rep = Object.entries(S.cards).reduce((a, [, d]) => a + Object.values(d).filter((e) => e.d <= today()).length, 0);
+  main.innerHTML = `
+  <div class="kicker">Repaso espaciado Leitner</div>
+  <h1>Memorización</h1>
+  <p class="muted">${total} tarjetas repartidas por módulo. Cada acierto sube la tarjeta de caja (1, 3, 7, 14 y 30 días); cada fallo la devuelve a la caja 0 para repetirla mañana. Hoy tienes <b>${rep}</b> tarjetas por repasar.</p>
+  <div class="card"><div class="chipsel" id="mo-decks" role="group" aria-label="Elige el mazo">${MODULES.filter((m) => (m.cards || []).length).map((m, i) => `<button data-k="m${m.n}" aria-pressed="${i === 0}">M${m.n} · ${esc(m.title.length > 26 ? m.title.slice(0, 24) + '…' : m.title)}</button>`).join('')}<button data-k="todas">Todas (${total})</button></div>
+    <div id="mo-flash" class="mt"></div></div>
+  <section class="card mt"><h2>Trucos y reglas mnemotécnicas</h2>
+    <p class="muted small">Todos los «trucos» que aparecen repartidos por los módulos, en una sola lista para releer antes del examen.</p>
+    <ul class="stack" id="mo-trucos" style="gap:10px"></ul></section>`;
+
+  let deckKey = 'm' + MODULES.find((m) => (m.cards || []).length).n;
+  function muestra() {
+    const host = $('#mo-flash', main);
+    if (deckKey === 'todas') flashDeck(host, MODULES.flatMap((m) => (m.cards || []).map((c) => ({ f: `[M${m.n}] ` + c.f, b: c.b }))), 'todas');
+    else { const m = MODULES.find((x) => 'm' + x.n === deckKey); flashDeck(host, m.cards, deckKey); }
+  }
+  $('#mo-decks', main).addEventListener('click', (e) => {
+    const b = e.target.closest('[data-k]'); if (!b) return;
+    deckKey = b.dataset.k;
+    $$('#mo-decks [data-k]', main).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    muestra();
+  });
+  muestra();
+  /* trucos: extraídos de los recuros «callout truco» del contenido */
+  const tmp = document.createElement('div');
+  tmp.style.display = 'none';
+  tmp.innerHTML = MODULES.map((m) => m.sections.map((s) => s.html).join('')).join('');
+  $$('.callout.truco', tmp).forEach((d) => {
+    const li = el(`<li class="card" style="border-color:var(--amber)">${d.innerHTML.replace(/<div class="ct">[\s\S]*?<\/div>/, '')}</li>`);
+    $('#mo-trucos', main).appendChild(li);
+  });
+  tmp.remove();
+});
+
+route('/referencia', (main) => {
+  TITLES['/referencia'] = 'Referencia rápida';
+  const mods = MODULES.filter((m) => m.sheet);
+  main.innerHTML = `
+  <div class="kicker">Hojas imprimibles</div>
+  <h1>Referencia rápida</h1>
+  <p class="muted">Una página por módulo con las cifras que caen en el examen y los trucos. Imprímelas o guárdalas en PDF: en la impresión se quitan menús y botones y queda solo la hoja.</p>
+  <div class="row no-print"><button class="btn btn-primary" id="rf-print">${icon('printer')}Imprimir todas</button></div>
+  ${mods.map((m, i) => `<section class="card mt rf-item" data-rf="${m.n}"><div class="pz-top"><h2>${esc(m.sheet.title)}</h2><button class="btn btn-soft btn-sm no-print" data-print="${m.n}">${icon('printer')}Imprimir esta</button></div>
+    <div class="rf-body">${renderSheet(m)}</div></section>`).join('')}`;
+  $('#rf-print', main).addEventListener('click', () => window.print());
+  main.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-print]'); if (!b) return;
+    $$('.rf-item', main).forEach((s) => { s.style.display = s.dataset.rf === b.dataset.print ? '' : 'none'; });
+    window.print();
+    setTimeout(() => $$('.rf-item', main).forEach((s) => { s.style.display = ''; }), 400);
+  });
+});
+
+/* ============ DEXTRONAUTA · simulacro cronometrado y cuaderno de errores (sin armador de planes) ============ */
+const SIM_MIN = 30, SIM_MAX = 50;
+
+route('/simulacro', (main) => {
+  TITLES['/simulacro'] = 'Simulacro';
+  main.innerHTML = `
+  <div class="kicker">Evaluación · con reloj</div>
+  <h1>Simulacro</h1>
+  <p class="muted">Entre ${SIM_MIN} y ${SIM_MAX} preguntas mezcladas, con más peso en infarto, intervalos, bloqueos y arritmias. Cronometrado: el tiempo es proporcional al número de preguntas. Al final, nota con desglose por módulo y cada error se va a tu cuaderno.</p>
+  <div class="card" id="sim-home">
+    <div class="row" style="gap:14px;align-items:center;flex-wrap:wrap">
+      <label class="small">Preguntas <select id="sim-n">${[30, 40, 50].map((n) => `<option ${n === 30 ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label class="small"><input type="checkbox" id="sim-fail" checked> Priorizar lo que fallo</label>
+      <button class="btn btn-primary" id="sim-start">${icon('play')}Comenzar el simulacro</button>
+      <span class="small muted">Mejor resultado: <b class="c-amber">${S.counts.simBest != null ? S.counts.simBest + ' %' : '—'}</b></span>
+    </div>
+  </div>
+  <div id="sim-exam"></div>`;
+
+  const exam = $('#sim-exam', main);
+  let qs = [], i = 0, ok = 0, timerId = null, tFin = 0, results = [];
+
+  function bolsa(pesos) {
+    const out = [];
+    for (const [mod, w] of Object.entries(pesos)) {
+      const m = MODULES.find((x) => x.n === Number(mod));
+      if (!m || !m.quiz) continue;
+      for (const q of m.quiz) out.push(...Array(w).fill(q));
+    }
+    return out;
+  }
+  $('#sim-start', main).addEventListener('click', () => {
+    const n = Number($('#sim-n', main).value);
+    /* pesos: infarto 25, intervalos 20, bloqueos 20, arritmias 15, resto 20 */
+    const pesos = { 9: 25, 3: 10, 10: 10, 5: 8, 6: 8, 7: 12, 8: 7, 1: 5, 2: 5, 4: 10 };
+    const falladas = new Set(S.notebook.filter((e) => e.kind === 'mcq' || e.kind === 'sim').map((e) => e.id));
+    let pool = bolsa(pesos);
+    if (!pool.length) pool = MODULES.flatMap((m) => m.quiz || []);
+    if ($('#sim-fail', main).checked) {
+      const prio = pool.filter((q) => falladas.has(q.id));
+      pool = prio.concat(shuffle(pool.filter((q) => !falladas.has(q.id))));
+    } else pool = shuffle(pool);
+    qs = []; const vistos = new Set();
+    for (const q of pool) { if (qs.length < n && !vistos.has(q.id)) { vistos.add(q.id); qs.push(q); } }
+    if (!qs.length) { toast('No hay preguntas disponibles', 'alerta'); return; }
+    i = 0; ok = 0; results = [];
+    tFin = Date.now() + qs.length * 60 * 1000;   // 1 minuto por pregunta
+    exam.innerHTML = `<div class="card tight"><div class="pz-top"><h2 style="margin-bottom:0" id="sim-k"></h2><span class="timer" id="sim-timer"></span></div></div><div id="sim-q" class="mt"></div>`;
+    tick();
+    timerId = setInterval(tick, 500);
+    render();
+  });
+  function tick() {
+    const left = Math.max(0, tFin - Date.now());
+    const t = $('#sim-timer', main);
+    if (t) { t.textContent = Math.floor(left / 60000) + ':' + String(Math.floor((left % 60000) / 1000)).padStart(2, '0'); t.classList.toggle('low', left < 120000); }
+    if (left <= 0 && timerId) { clearInterval(timerId); timerId = null; terminar(true); }
+  }
+  function render() {
+    $('#sim-k', main).textContent = 'Pregunta ' + (i + 1) + ' de ' + qs.length;
+    const q = qs[i];
+    const host = $('#sim-q', main);
+    host.innerHTML = `<div class="card"><h3>${q.q}</h3><div class="stack" role="group">${q.opts.map((o, j) => `<label class="opt"><input type="radio" name="sq" value="${j}"><span>${o}</span></label>`).join('')}</div>
+      <div class="row mt"><button class="btn btn-primary" data-s="ok" disabled>Responder</button><button class="btn btn-ghost" data-s="skip">Saltar</button><span class="small dim">Sin explicación hasta el final: es modo examen.</span></div><div class="expl mt"></div></div>`;
+    host.querySelectorAll('input').forEach((inp) => inp.addEventListener('change', () => { host.querySelector('[data-s=ok]').disabled = false; }));
+    host.querySelector('[data-s=ok]').addEventListener('click', () => responder(Number(host.querySelector('input:checked').value)));
+    host.querySelector('[data-s=skip]').addEventListener('click', () => { responder(-1); });
+  }
+  function responder(sel) {
+    const q = qs[i];
+    const correct = sel === q.a;
+    if (correct) ok++;
+    else notebookAdd({ id: 'sim:' + (q.id || uid()), kind: 'sim', q: q.q, a: q.opts[q.a], why: q.why[q.a], module: null });
+    results.push(correct);
+    logHeat('sim', correct);
+    i++;
+    if (i >= qs.length) { clearInterval(timerId); timerId = null; terminar(false); } else render();
+  }
+  function terminar(tiempo) {
+    const pct = Math.round((ok / qs.length) * 100);
+    const por = {};
+    results.forEach((r, j) => {
+      const mod = /m(\d+)q/.exec(qs[j].id || '');
+      const k = mod ? Number(mod[1]) : 0;
+      por[k] = por[k] || { ok: 0, n: 0 };
+      por[k].n++;
+      if (r) por[k].ok++;
+    });
+    S.counts.simBest = Math.max(S.counts.simBest || 0, pct); save();
+    addXP(Math.round(pct / 2));
+    const filas = Object.entries(por).filter(([k]) => k !== '0').sort((a, b) => a[0] - b[0]).map(([k, v]) => `<div class="skill"><span><a href="#/modulo/${k}">Módulo ${k}</a></span><span class="mono small">${Math.round((v.ok / v.n) * 100)} %</span>${bar(Math.round((v.ok / v.n) * 100), v.ok / v.n >= 0.7 ? 'mint' : '')}</div>`).join('');
+    exam.innerHTML = `<div class="card"><div class="center"><div class="kicker" style="justify-content:center">${tiempo ? 'Se acabó el tiempo' : 'Simulacro terminado'}</div>
+      <div class="fig" style="font-size:3rem;color:${pct >= 70 ? 'var(--mint)' : 'var(--red)'}">${pct} %</div>
+      <p class="muted">${ok} de ${qs.length} correctas.</p></div>
+      ${filas ? `<h3>Desglose por módulo</h3>${filas}` : ''}
+      <div class="row mt"><button class="btn btn-ghost" id="sim-again">${icon('refresh')}Otro simulacro</button><a class="btn btn-primary" href="#/cuaderno">${icon('notebook')}Ir al cuaderno de errores</a></div>
+      <p class="small dim mt mb0">${pct >= 70 ? 'Buen ritmo: revisa igualmente los errores del cuaderno.' : 'Concentra el repaso en los módulos con menos del 70 % y repite el simulacro en unos días.'}</p></div>`;
+    exam.querySelector('#sim-again').addEventListener('click', () => go('/simulacro'));
+    checkMedals();
+  }
+  cleanup = () => { if (timerId) clearInterval(timerId); };
+});
+
+route('/cuaderno', (main) => {
+  TITLES['/cuaderno'] = 'Cuaderno de errores';
+  main.innerHTML = `
+  <div class="kicker">Tu lista de repaso personal</div>
+  <h1>Cuaderno de errores</h1>
+  <p class="muted">Cada error en cuestionarios, casos, simulacro o mapas se guarda aquí con su explicación. Cada entrada reaparece en el simulacro hasta que la aciertas 3 veces seguidas (marca los aciertos a mano si lo repasaste por tu cuenta).</p>
+  <div id="nb-list"></div>`;
+  const list = $('#nb-list', main);
+  if (!S.notebook.length) list.innerHTML = `<div class="card center"><p class="muted mb0">Todavía no hay errores anotados: se llenan solos mientras practicas.</p></div>`;
+  else {
+    list.innerHTML = S.notebook.slice().reverse().map((e) => `<div class="card nb-item" data-id="${esc(e.id)}">
+      <div class="row between"><span class="chip red">${e.kind === 'mcq' ? 'cuestionario' : e.kind === 'practica' ? 'zona práctica' : e.kind === 'sim' ? 'simulacro' : e.kind === 'mapa' ? 'mapa de infartos' : e.kind}</span>${e.module ? `<a class="small" href="#/modulo/${e.module}">Módulo ${e.module}</a>` : ''}</div>
+      <h3 style="font-size:1.02rem">${esc(e.q)}</h3>
+      <p class="mb0"><b class="c-mint">Respuesta:</b> ${esc(e.a)}</p>
+      ${e.why ? `<p class="small muted mt">${esc(e.why)}</p>` : ''}
+      <div class="row between mt"><div class="dots" title="Veces que la has acertado desde que fallaste">${[0, 1, 2].map((i) => `<span class="dot ${i < (e.hits || 0) ? 'on' : ''}"></span>`).join('')}</div>
+      <div><button class="btn btn-soft btn-sm" data-hit="${esc(e.id)}">${icon('check')}La acerté</button><button class="btn btn-ghost btn-sm" data-del="${esc(e.id)}">${icon('x')}Quitar</button></div></div></div>`).join('');
+    list.addEventListener('click', (ev) => {
+      const hit = ev.target.closest('[data-hit]'), del = ev.target.closest('[data-del]');
+      if (hit) { notebookHit(hit.dataset.hit); render(); }
+      if (del) { S.notebook = S.notebook.filter((x) => x.id !== del.dataset.del); save(); render(); }
+    });
+  }
+  if (S.notebook.length) list.insertAdjacentHTML('beforeend', '<p class="small dim mt">Las entradas con 3 aciertos se retiran solas del repaso priorizado del simulacro.</p>');
+});
+
+/* ---------- guía de uso ---------- */
+route('/guia', (main) => {
+  TITLES['/guia'] = 'Cómo usar la plataforma';
+  main.innerHTML = `
+  <div class="kicker">Guía</div>
+  <h1>Cómo usar la plataforma</h1>
+  <p class="muted">Dextronauta es una herramienta de estudio, no un dispositivo médico. Esta es la forma de trabajar que mejor funciona para un examen de EKG.</p>
+  <div class="grid">
+    <div class="card"><h3>1 · Aprende el orden de lectura</h3><p class="small">Empieza por el <a href="#/modulo/5">módulo 5</a>: ritmo, frecuencia y luego el resto. La misma rutina de 6 pasos está corregida paso a paso en <a href="#/ejercicios">Práctica y diagnóstico</a>.</p></div>
+    <div class="card"><h3>2 · Mide, no adivines</h3><p class="small">En el <a href="#/papel">papel milimetrado</a> usa el compás hasta que contar cuadraditos te salga automático: 1500 ÷ cuadraditos pequeños, 300 ÷ cuadrados grandes, PR, QRS y QT.</p></div>
+    <div class="card"><h3>3 · Diagnostica casos reales</h3><p class="small">La <a href="#/practica">zona práctica</a> te pide los 8 campos en orden y te corrige campo por campo sobre el mismo trazo. Tu 27 trazados reales están en el <a href="#/ekgs">repositorio de EKG</a>.</p></div>
+    <div class="card"><h3>4 · Memoriza lo que cae</h3><p class="small">Las <a href="#/memorizacion">tarjetas Leitner</a> repiten lo que fallas (1, 3, 7, 14 y 30 días). Las <a href="#/referencia">hojas de referencia</a> son para imprimir y releer la víspera.</p></div>
+  </div>
+  <section class="card mt"><h2>Mapa de la plataforma</h2>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sección</th><th>Para qué sirve</th></tr></thead><tbody>
+      <tr><td>Módulos 1 a 10</td><td>Teoría con esquemas, trazos generados a escala, tus imágenes, cuestionario explicado y tarjetas.</td></tr>
+      <tr><td>Repositorio de EKG</td><td>Los 26 EKG de tu carpeta del Drive, reconocidos por nombre y con modo «ocultar el diagnóstico».</td></tr>
+      <tr><td>Mapa de infartos</td><td>Cara → arteria → derivaciones, con cuatro modos de juego y cuenta regresiva.</td></tr>
+      <tr><td>Mapa del eje</td><td>Flecha arrastrable, modo inverso, calculadora en 4 pasos y 10 trazos al azar.</td></tr>
+      <tr><td>Papel milimetrado</td><td>Compás, zoom, capas, constructor de ondas y galería de 23 patrones.</td></tr>
+      <tr><td>Zona práctica</td><td>El examen simulado: 8 campos, corrección por campo, dificultad adaptativa y progreso por habilidad.</td></tr>
+      <tr><td>Práctica y diagnóstico</td><td>Problemas numéricos con pista y solución, rutina de 6 pasos y casos clínicos.</td></tr>
+      <tr><td>Memorización y referencia</td><td>Tarjetas con repaso espaciado y hojas imprimibles por módulo.</td></tr>
+      <tr><td>Simulacro y cuaderno</td><td>Examen cronometrado con desglose por módulo; cada error vuelve hasta acertarlo 3 veces.</td></tr>
+    </tbody></table></div></section>
+  ${nota('Regla de rigor', 'Los valores de referencia siguen AHA/ACC/HRS (2009), ESC y la Cuarta Definición Universal de Infarto (2018). Cuando las fuentes varían, se indica. No hay consejos de tratamiento: esto estudia lectura de ECG, no manejo de pacientes.')}`;
+});
+
 /* ============ DEXTRONAUTA · armazón: navegación, inicio, progreso ============ */
 
 /* ---------- navegación ---------- */
 const NAV = [
   { title: 'Estudiar', items: [{ path: '/inicio', label: 'Inicio', icon: 'home', route: '/inicio' }].concat(MODULES.map((m) => ({ path: '/modulo/' + m.n, label: m.n + ' · ' + m.title, short: 'Módulo ' + m.n, icon: m.icon, route: '/modulo', num: m.n }))) },
   { title: 'Entrenar', items: [
+    { path: '/ekgs', label: 'Repositorio de EKG', icon: 'book', route: '/ekgs' },
     { path: '/practica', label: 'Zona práctica', icon: 'target', route: '/practica' },
     { path: '/papel', label: 'Papel milimetrado', icon: 'grid', route: '/papel' },
     { path: '/eje', label: 'Mapa del eje', icon: 'compass', route: '/eje' },
@@ -3755,7 +4838,6 @@ const NAV = [
     { path: '/memorizacion', label: 'Memorización', icon: 'cards', route: '/memorizacion' },
   ] },
   { title: 'Evaluar', items: [
-    { path: '/plan', label: 'Plan de estudio', icon: 'calendar', route: '/plan' },
     { path: '/simulacro', label: 'Simulacro', icon: 'exam', route: '/simulacro' },
     { path: '/cuaderno', label: 'Cuaderno de errores', icon: 'notebook', route: '/cuaderno' },
     { path: '/referencia', label: 'Referencia rápida', icon: 'file', route: '/referencia' },
@@ -3769,7 +4851,7 @@ function buildNav() {
     const prog = it.num ? modProgress(it.num) : null;
     return `<a class="slink" href="#${it.path}" data-route="${it.route}">${icon(it.icon)}${it.num ? `<span class="num">${String(it.num).padStart(2, '0')}</span>` : ''}<span class="grow">${esc(it.label)}</span>${prog != null ? `<span class="sprog" title="${prog} % completado">${prog >= 100 ? icon('check', 'sm done') : prog > 0 ? `<i class="dotp" style="--p:${prog}%"></i>` : ''}</span>` : ''}</a>`;
   }).join('')}</div>`).join('');
-  const bottom = [{ path: '/inicio', label: 'Inicio', icon: 'home', route: '/inicio' }, { path: '/repositorio', label: 'Módulos', icon: 'book', route: '/repositorio' }, { path: '/practica', label: 'Entrenar', icon: 'target', route: '/practica' }, { path: '/papel', label: 'Papel', icon: 'grid', route: '/papel' }];
+  const bottom = [{ path: '/inicio', label: 'Inicio', icon: 'home', route: '/inicio' }, { path: '/repositorio', label: 'Módulos', icon: 'book', route: '/repositorio' }, { path: '/ekgs', label: 'EKGs', icon: 'heart', route: '/ekgs' }, { path: '/practica', label: 'Entrenar', icon: 'target', route: '/practica' }];
   $('#bottomnav').innerHTML = `<nav aria-label="Navegación principal">${bottom.map((it) => `<a class="blink" href="#${it.path}" data-route="${it.route}">${icon(it.icon)}<span>${it.label}</span></a>`).join('')}<button class="blink" id="btn-menu" aria-label="Abrir el menú completo" aria-controls="drawer">${icon('menu')}<span>Más</span></button></nav>`;
   $('#btn-menu').addEventListener('click', openDrawer);
 }
@@ -3819,7 +4901,6 @@ route('/inicio', (main) => {
   const nCards = MODULES.reduce((a, m) => a + (m.cards || []).length, 0);
   const lv = levelOf(S.xp), next = xpForLevel(lv + 1), prev = xpForLevel(lv);
   const fresh = checkMedals();
-  const plan = typeof planToday === 'function' ? planToday() : null;
   main.innerHTML = `
   <section class="hero">
     <div>
@@ -3848,11 +4929,6 @@ route('/inicio', (main) => {
     </div>
   </section>
 
-  <section class="sect" aria-labelledby="h-plan">
-    <div class="sect-head"><div><div class="kicker">Hoy</div><h2 id="h-plan">Tu plan de estudio</h2></div><a class="btn btn-soft btn-sm" href="#/plan">${icon('calendar')}${S.plan ? 'Editar el plan' : 'Personalizar con mi fecha de examen'}</a></div>
-    <div class="card" id="home-plan">${planHTML(plan)}</div>
-  </section>
-
   <section class="sect" aria-labelledby="h-prog">
     <div class="sect-head"><div><div class="kicker">Progreso</div><h2 id="h-prog">Cómo vas</h2></div><span class="chip mint">${icon('flame', 'sm')}Racha: ${S.streak.count} día${S.streak.count === 1 ? '' : 's'}</span></div>
     <div class="grid">
@@ -3872,23 +4948,6 @@ route('/inicio', (main) => {
     <div class="grid">${MODULES.map((m) => `<a class="card modcard" href="#/modulo/${m.n}"><span class="mnum">${String(m.n).padStart(2, '0')}</span><div class="grow"><h3 style="font-size:1.1rem">${esc(m.title)}</h3><p>${esc(m.summary)}</p><div class="tags"><span class="chip">${m.minutes} min</span><span class="chip ${modProgress(m.n) >= 100 ? 'mint' : ''}">${modProgress(m.n)} %</span></div></div></a>`).join('')}</div>
   </section>`;
   cleanup = liveMonitor($('#hero-monitor'));
-  if (plan && plan.done === false && S.counts.homeNudged == null) { S.counts.homeNudged = 1; save(); }
-});
-
-/** bloque del plan que se muestra en el inicio */
-function planHTML(plan) {
-  if (!plan) {
-    return `<p>Todavía no tienes un plan propio. Este es el recorrido sugerido de ocho semanas; cuando me digas la fecha de tu examen y cuánto tiempo tienes al día, lo reparto día por día.</p>
-      <div class="stack">${PLAN_DEF.map((s) => `<div class="plan-day"><span class="dnum">S${s.sem}</span><span class="task"><b>${esc(s.foco)}</b><br><span class="dim small">${s.mods.map((n) => 'M' + n).join(' · ')} — ${esc(s.meta)}</span></span></div>`).join('')}</div>
-      <a class="btn btn-primary mt" href="#/plan">${icon('calendar')}Armar mi plan</a>`;
-  }
-  return `<div class="row between"><div><div class="kicker">Semana ${plan.week} de ${plan.weeks} · ${esc(plan.foco)}</div><h3 style="margin-bottom:4px">${esc(plan.dayLabel)}</h3><p class="muted mb0">Examen: ${esc(plan.examLabel)} · ${plan.left} días restantes</p></div><span class="fig c-amber">${plan.mins} min/día</span></div>
-    <div class="stack mt">${plan.tasks.map((t, i) => `<div class="plan-day ${t.done ? 'done' : ''}"><span class="dnum">${t.done ? icon('check', 'sm') : String(i + 1).padStart(2, '0')}</span><span class="task">${t.link ? `<a href="#${t.link}">${esc(t.t)}</a>` : esc(t.t)}<br><span class="dim small">${esc(t.d)}</span></span><span class="mins">${t.mins} min</span><button class="btn btn-ghost btn-sm" data-task="${i}" aria-pressed="${t.done}" aria-label="Marcar como hecho: ${esc(t.t)}">${t.done ? 'Hecho' : 'Listo'}</button></div>`).join('')}</div>
-    <p class="small dim mt mb0">${plan.note}</p>`;
-}
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-task]'); if (!b) return;
-  if (typeof toggleTask === 'function') { toggleTask(Number(b.dataset.task)); const p = $('#home-plan'); if (p) p.innerHTML = planHTML(planToday()); }
 });
 
 /* ---------- arranque ---------- */
@@ -3897,7 +4956,7 @@ function startApp() {
   $('#topbar').innerHTML = `
     <a class="logo" href="#/inicio" aria-label="Dextronauta, ir al inicio">${logoSVG()}<span class="logo-word">Dextronauta</span></a>
     <nav class="topnav" aria-label="Secciones principales">
-      <a class="toplink" href="#/inicio">Inicio</a><a class="toplink" href="#/repositorio">Repositorio</a><a class="toplink" href="#/practica">Entrenar</a><a class="toplink" href="#/guia">Guía</a>
+      <a class="toplink" href="#/inicio">Inicio</a><a class="toplink" href="#/repositorio">Módulos</a><a class="toplink" href="#/ekgs">EKGs</a><a class="toplink" href="#/practica">Entrenar</a><a class="toplink" href="#/guia">Guía</a>
       <a class="btn btn-primary btn-sm" href="#/practica">Entrenar ahora</a>
       <button class="iconbtn" id="btn-theme" aria-label="Cambiar a modo claro" aria-pressed="${S.theme === 'light'}" title="Cambiar tema">${icon(S.theme === 'light' ? 'moon' : 'sun')}</button>
     </nav>`;
